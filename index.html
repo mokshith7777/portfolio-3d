@@ -242,13 +242,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 
 /* footer */
 .footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 30px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 30px); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.dock { position: fixed; z-index: 30; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(12, 18, 34, .72); border: 1px solid var(--line);
-  backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
-.dock button { background: none; border: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500; color: #aab4c9; white-space: nowrap; transition: background .2s, color .2s; }
-.dock button:hover { color: var(--fg); }
-.dock button.is-active { background: var(--fg); color: #0b1020; }
-.dock__time { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; margin-left: 4px; border-left: 1px solid var(--line); font: 500 12px var(--font-mono); color: #aab4c9; white-space: nowrap; }
+
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
@@ -271,8 +265,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   .section { padding-top: 90px; }
   .desk-surface { aspect-ratio: 4 / 5; }
   .paper { width: 46%; } .polaroid { width: 34%; } .biz { width: 54%; } .stamp, .sticker { width: 22%; } .note { width: 38%; font-size: 15px; }
-  .dock__time, .dock button:first-child { display: none; }
-  .dock button { padding: 8px 10px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
@@ -1036,11 +1028,7 @@ html { scroll-behavior: smooth; }
       <footer class="footer">
         <span id="footer-copy"></span>
         <span>Desk modelled in Blender, rendered with Three.js.</span>
-      </footer>
-
-      <nav id="dock" class="dock" aria-label="Sections"></nav>
-
-      <div id="resume-sheet" class="resume-sheet is-hidden-el" role="dialog" aria-modal="true" aria-label="Résumé">
+      </footer><div id="resume-sheet" class="resume-sheet is-hidden-el" role="dialog" aria-modal="true" aria-label="Résumé">
         <div class="resume-sheet__top">
           <span id="sheet-filename">Mokshith-Reddy-Resume.pdf</span>
           <button id="sheet-close" class="btn btn--ghost btn--sm">Close ✕</button>
@@ -1718,8 +1706,6 @@ html { scroll-behavior: smooth; }
         function updateClocks() {
           const t = getIST();
           document.getElementById("status-text").textContent = `${copy.status} · ${profile.location} · ${t} ${profile.timezoneLabel}`;
-          const dt = document.getElementById("dock-time-val");
-          if (dt) dt.textContent = t;
         }
 
         /* ===================== RENDER STATIC + DYNAMIC SECTIONS ===================== */
@@ -3175,24 +3161,7 @@ html { scroll-behavior: smooth; }
           const rmWrap = document.getElementById("experience");
           const rmRange = Math.max(1, rmWrap.offsetHeight - window.innerHeight);
           const rmProg = (sy - rmWrap.offsetTop) / rmRange;
-          if (rmProg >= -0.2 && rmProg <= 1.2) renderRoadmapProgress(rmProg);
-
-          // Active dock nav
-          let current = "home";
-          const mid = sy + window.innerHeight * 0.42;
-          NAV.forEach((n) => {
-            const el = document.getElementById(n.id);
-            if (el && el.offsetTop <= mid) current = n.id;
-          });
-          if (current !== state.activeNav) {
-            state.activeNav = current;
-            document.querySelectorAll("#dock [data-dock-go]").forEach((b) => {
-              const active = b.dataset.dockGo === current;
-              b.classList.toggle("is-active", active);
-              if (active) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-            });
-          }
-        }
+          if (rmProg >= -0.2 && rmProg <= 1.2) renderRoadmapProgress(rmProg);}
 
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", () => {
