@@ -1042,7 +1042,7 @@ html { scroll-behavior: smooth; }
           intro: "I build AI agents, interactive 3D web experiences, and native Android apps — from local automation bridges to deployed full-stack products.",
           links: {
             github: "https://github.com/mokshith7777",
-            linkedin: "https://www.linkedin.com/in/mokshith1827/",
+            linkedin: "https://www.linkedin.com/in/mokshith-reddy-970256200/",
             email: "mokshithreddy777t@gmail.com",
           },
         };
@@ -1299,7 +1299,7 @@ html { scroll-behavior: smooth; }
           { id: "contact", label: "Contact" },
         ];
 
-        const linkedinHandle = "in/mokshith1827";
+        const linkedinHandle = "in/mokshith-reddy-970256200";
         const githubHandle = "mokshith7777";
         const resumeFile = "Mokshith-Reddy-Resume.pdf";
 
@@ -2421,14 +2421,7 @@ html { scroll-behavior: smooth; }
         }
 
         function openResume() {
-          state.menuOpen = false;
-          state.gameActive = false;
-          state.lampOn = true;
-          state.lockAt = null;
-          if (!isCompact() && !state.liteMode && window.scrollY > 10) window.scrollTo(0, 0);
-          state.resumeScreen = true;
-          resumeScroll.y = 0; resumeScroll.target = 0;
-          syncUI();
+          window.open("resume.html", "_blank", "noopener");
         }
         function closeResume() {
           state.resumeScreen = false;
