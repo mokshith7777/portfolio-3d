@@ -2676,9 +2676,12 @@ html { scroll-behavior: smooth; }
           const skyTex = new THREE.CanvasTexture(skyC); skyTex.flipY = false; skyTex.encoding = THREE.sRGBEncoding;
 
           const BOOKS = {
-            ShelfBook1: { section: "journey", label: "My journey", face: "shelf" },
-            ShelfBook2: { section: "skills", label: "Skills", face: "shelf" },
-            ShelfBook3: { section: "contact", label: "Contact", face: "shelf" },
+            ShelfBook1: { section: "work", label: "Selected work", face: "shelf" },
+            ShelfBook2: { section: "projects", label: "Projects", face: "shelf" },
+            ShelfBook3: { section: "journey", label: "My journey", face: "shelf" },
+            ShelfBook4: { section: "about", label: "About me", face: "shelf" },
+            ShelfBook5: { section: "skills", label: "Skills", face: "shelf" },
+            ShelfBook6: { section: "contact", label: "Contact", face: "shelf" },
             BookA: { section: "journey", label: "My journey", face: "flat" },
             BookB: { section: "skills", label: "Skills", face: "flat" },
             BookC: { section: "contact", label: "Contact", face: "flat" },
@@ -2819,10 +2822,59 @@ html { scroll-behavior: smooth; }
           // Restore the original Blender desk scene to the Three.js scene.
           scene.add(modelRoot);
 
-          // Small framed Prabhas photo placed on the original desk surface.
+          // Add three matching shelf volumes, positioned from the real GLB book bounds.
+          const shelfSource = objects.ShelfBook3;
+          if (shelfSource) {
+            let sourceMesh = shelfSource.isMesh ? shelfSource : null;
+            if (!sourceMesh) shelfSource.traverse((child) => { if (!sourceMesh && child.isMesh) sourceMesh = child; });
+            if (sourceMesh) {
+              modelRoot.updateMatrixWorld(true);
+              const sourceBounds = new THREE.Box3().setFromObject(shelfSource);
+              const bookSize = new THREE.Vector3();
+              sourceBounds.getSize(bookSize);
+              const sourcePosition = new THREE.Vector3();
+              const sourceQuaternion = new THREE.Quaternion();
+              const sourceScale = new THREE.Vector3();
+              sourceMesh.getWorldPosition(sourcePosition);
+              sourceMesh.getWorldQuaternion(sourceQuaternion);
+              sourceMesh.getWorldScale(sourceScale);
+              const step = Math.max(bookSize.x, 0.075) + 0.012;
+              [
+                ["ShelfBook4", BOOKS.ShelfBook4],
+                ["ShelfBook5", BOOKS.ShelfBook5],
+                ["ShelfBook6", BOOKS.ShelfBook6],
+              ].forEach(([name, cfg], index) => {
+                const volume = sourceMesh.clone(false);
+                volume.name = name;
+                volume.geometry = sourceMesh.geometry.clone();
+                volume.material = Array.isArray(sourceMesh.material)
+                  ? sourceMesh.material.map((mat) => mat.clone())
+                  : sourceMesh.material.clone();
+                volume.position.copy(sourcePosition);
+                volume.position.x += step * (index + 1);
+                volume.quaternion.copy(sourceQuaternion);
+                volume.scale.copy(sourceScale);
+                volume.userData = {};
+                if (volume.material && !Array.isArray(volume.material)) {
+                  volume.material.emissive = volume.material.color.clone();
+                  volume.material.emissiveIntensity = 0;
+                }
+                dressBook(volume, cfg.section, cfg.face);
+                volume.castShadow = !lowPower;
+                volume.receiveShadow = !lowPower;
+                scene.add(volume);
+                objects[name] = volume;
+                rest[name] = { p: volume.position.clone(), q: volume.quaternion.clone() };
+                interactiveMeshes.push(volume);
+              });
+            }
+          }
+
+          // Small framed Prabhas photo on the LEFT side of the original desk.
+          // DESK_PLANE defines the actual desktop at y = -0.75.
           const deskPhoto = new THREE.Group();
-          deskPhoto.position.set(0.34, 0.752, 0.08);
-          deskPhoto.rotation.y = -0.12;
+          deskPhoto.position.set(-0.43, -0.75 + 0.1025, 0.08);
+          deskPhoto.rotation.y = 0.12;
           const frameOuter = new THREE.Mesh(
             new THREE.BoxGeometry(0.16, 0.205, 0.018),
             new THREE.MeshStandardMaterial({ color: 0x9a7445, metalness: 0.72, roughness: 0.28 })
