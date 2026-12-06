@@ -240,8 +240,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .note p { margin: 0; }
 .note__small { margin-top: 8px !important; font: 500 10px var(--font-mono) !important; text-transform: uppercase; letter-spacing: .06em; }
 
-/* footer & dock */
-.footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 30px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 110px); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+/* footer */
+.footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 30px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 30px); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .dock { position: fixed; z-index: 30; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%);
   display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(12, 18, 34, .72); border: 1px solid var(--line);
   backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
@@ -792,6 +792,23 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 821px) { .hero__copy { max-width: min(560px, 42vw); } }
     
+
+/* Work + project identity pass */
+#work .case { position:relative; overflow:hidden; border-color:rgba(122,168,255,.22); background:linear-gradient(135deg,rgba(10,20,42,.94),rgba(8,12,24,.92)); box-shadow:0 22px 70px -42px rgba(80,145,255,.55); transition:transform .55s cubic-bezier(.2,.75,.2,1),border-color .35s,box-shadow .35s; }
+#work .case::before { content:""; position:absolute; inset:-1px auto -1px -1px; width:3px; background:linear-gradient(180deg,#7aa8ff,#7fe0c3,transparent); opacity:.85; }
+#work .case:hover { transform:translateY(-7px); border-color:rgba(127,224,195,.55); box-shadow:0 30px 90px -45px rgba(85,190,190,.5); }
+#work .case:nth-child(2) { border-color:rgba(242,166,90,.22); background:linear-gradient(135deg,rgba(38,24,16,.82),rgba(12,14,24,.94)); }
+#work .case:nth-child(2)::before { background:linear-gradient(180deg,#f2a65a,#ffdf9b,transparent); }
+#work .case:nth-child(3) { border-color:rgba(127,224,195,.22); background:linear-gradient(135deg,rgba(8,34,34,.82),rgba(8,12,24,.94)); }
+#work .case:nth-child(3)::before { background:linear-gradient(180deg,#7fe0c3,#7aa8ff,transparent); }
+#projects .project { position:relative; transform:translateZ(0); transition:transform .55s cubic-bezier(.2,.75,.2,1),border-color .35s,filter .35s; }
+#projects .project:hover { transform:translateY(-8px) rotateX(1deg); filter:saturate(1.12); }
+#projects .project::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:0; background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.07) 48%,transparent 78%); transform:translateX(-100%); }
+#projects .project:hover::after { opacity:1; animation:project-sheen 1s ease forwards; }
+@keyframes project-sheen { to { transform:translateX(100%); } }
+#work .pipe__link i { animation-duration:1.6s; }
+@media (prefers-reduced-motion:reduce) { #work .case,#projects .project { transition:none; } #projects .project:hover { transform:none; } #projects .project:hover::after { animation:none; } }
+
 /* CINEMATIC MOTION PASS · work, projects and transitions */
 :root { --motion-ease:cubic-bezier(.2,.72,.18,1); }
 #work,#projects,#experience,.section--skills,#contact { isolation:isolate; }
@@ -1136,16 +1153,16 @@ html { scroll-behavior: smooth; }
             id: "jarvis-pro",
             tag: "AI Agent · Android",
             title: "An Android-first personal AI command system.",
-            summary: "JARVIS PRO is an Android-first personal AI system. Its Flutter interface and Kotlin native layer run on the device, while a private Telegram bridge provides remote commands to the same agent. Local Termux workers handle supported on-device media tasks; Android remains the primary runtime.",
-            problem: "Early prototypes stacked multiple external connectors, inline button menus, and unused image assets into a 224 MB universal debug APK.",
+            summary: "JARVIS PRO is an Android-first agent system: Flutter provides the app interface, Kotlin owns native Android capabilities, and the device remains the single agent runtime. Telegram is the private remote-control bridge; Termux handles supported local workers. Device actions remain user-authorized rather than silently executed.",
+            problem: "The early integration surface had too many connectors and controls, while remote actions needed clearer authorization and reliable device-side status.",
             approach: [
-              "Removed non-Telegram connectors, inline menu clutter, and ~9.1 MB of unused image assets",
-              "Locked Telegram polling to owner ID verification with async non-blocking task dispatch",
-              "Fixed per-ABI split-APK version codes and wired automated release CI workflows",
+              "Kept Android as the only agent runtime and narrowed remote control to the private Telegram bridge",
+              "Added a Kotlin accessibility companion with authenticated health and UI inspection endpoints; mutating actions require explicit confirmation",
+              "Designed SENTRY as an explicitly armed, visible foreground feature, with productivity persistence and calendar sync as separate app workflows",
             ],
             result: [
-              { value: "v3.3.3", label: "Telegram bridge release" },
-              { value: "−9.1 MB", label: "unused assets cut" },
+              { value: "Android-first", label: "single agent runtime" },
+              { value: "Telegram", label: "only remote-control bridge" },
             ],
             stack: ["Flutter", "Kotlin", "Dart", "Telegram API", "FFmpeg"],
             diagram: [
@@ -1240,7 +1257,7 @@ html { scroll-behavior: smooth; }
           {
             title: "JARVIS PRO",
             tag: "Featured · Personal AI",
-            description: "A personal AI command system built as a Flutter + Kotlin Android application. The Android app is the primary agent runtime; Telegram serves as its private remote-control bridge, with local Termux-based media processing and device-side execution.",
+            description: "An Android-first agent platform built with Flutter and native Kotlin. The phone remains the single execution runtime; Telegram is the private remote-control bridge, while Termux handles supported local worker tasks. The current scope includes explicit user-approved device actions, SENTRY visual monitoring, persistent productivity workflows, and calendar integration work.",
             stack: ["Flutter", "Kotlin", "Python", "Telegram API", "Firebase"],
             repo: "",
             repoNote: "Android application · no public web demo",
@@ -1249,7 +1266,7 @@ html { scroll-behavior: smooth; }
           {
             title: "JARVIS Studio",
             tag: "3D Web · Interactive Room",
-            description: "Walk-in dual-room 3D showcase featuring an MP4 flight intro, interactive Arc Reactor, APK bookshelf, 10 custom GLSL shaders, and GLB model slots.",
+            description: "A modular Vite + TypeScript 3D studio with a dual-room WebGL experience, Arc Reactor and portal shader systems, GLB model loading, and a FastAPI backend for supported interactive tools. The repository documents a Firebase Hosting build-and-deploy workflow.",
             stack: ["TypeScript", "Vite", "Three.js", "GLSL", "FastAPI"],
             repo: "https://github.com/mokshith7777/JARVIS-ROOM",
             visual: "studio",
@@ -1264,16 +1281,16 @@ html { scroll-behavior: smooth; }
           },
           {
             title: "Track Jarvis",
-            tag: "Tracking · Update Repo Details",
-            description: "[Add your exact Track Jarvis description and repo URL in src/data.ts before publishing.]",
-            stack: ["TypeScript", "Python", "Automation"],
-            repo: "https://github.com/mokshith7777",
+            tag: "Android · Local-first finance",
+            description: "A local-first expense tracker designed around fast entry, durable on-device history, and a queued sync path to Firebase Realtime Database. The Android package is built with Ionic and Capacitor, with Dashboard, History, and Settings surfaces.",
+            stack: ["Ionic", "Capacitor", "TypeScript", "IndexedDB / SQLite", "Firebase Realtime Database"],
+            repo: "https://github.com/mokshith7777/jarvis-tracker",
             visual: "track-jarvis",
           },
           {
             title: "AETHER-IX",
             tag: "3D Web · NASA Telemetry",
-            description: "Interactive 3D Solar System explorer with a custom GLSL plasma Sun, 8 planets, Pluto & Ceres, 9 moons, planetary comparison studio, and speed-of-light simulator.",
+            description: "An interactive 3D Solar System experience built with React, TypeScript, React Three Fiber, and GLSL, featuring a custom plasma Sun, planetary exploration, comparison tools, and a speed-of-light simulator.",
             stack: ["React", "TypeScript", "R3F", "GLSL", "Tailwind CSS"],
             repo: "https://github.com/mokshith7777",
             visual: "aether",
@@ -1316,15 +1333,7 @@ html { scroll-behavior: smooth; }
           { group: "Cloud & Shipping", items: ["Firebase Hosting", "Vercel", "Git & GitHub", "GitHub Actions", "Tailscale", "SSH"] },
         ];
 
-        const NAV = [
-          { id: "home", label: "Home" },
-          { id: "work", label: "Work" },
-          { id: "projects", label: "Projects" },
-          { id: "experience", label: "Journey" },
-          { id: "contact", label: "Contact" },
-        ];
-
-        const linkedinHandle = "in/mokshith-reddy-970256200";
+                const linkedinHandle = "in/mokshith-reddy-970256200";
         const githubHandle = "mokshith7777";
         const resumeFile = "Mokshith-Reddy-Resume.pdf";
 
@@ -1921,15 +1930,6 @@ html { scroll-behavior: smooth; }
             const goBtn = e.target.closest("[data-menu-go]");
             if (goBtn) { navigateTo(goBtn.dataset.menuGo); return; }
             if (e.target.closest("#menu-resume-btn")) openResume();
-          });
-
-          // Bottom dock
-          const dock = document.getElementById("dock");
-          dock.innerHTML = NAV.map((n) => `<button data-dock-go="${n.id}" class="${n.id === "home" ? "is-active" : ""}">${esc(n.label)}</button>`).join("") +
-            `<span class="dock__time"><span class="pulse"></span> <span id="dock-time-val"></span></span>`;
-          dock.addEventListener("click", (e) => {
-            const btn = e.target.closest("[data-dock-go]");
-            if (btn) navigateTo(btn.dataset.dockGo);
           });
 
           updateClocks();
@@ -2793,6 +2793,7 @@ html { scroll-behavior: smooth; }
           if (!alive) return;
 
           modelRoot.traverse((o) => {
+            if (["BookA", "BookB", "BookC"].includes(o.name)) { o.visible = false; return; }
             if (BOOKS[o.name] && BOOKS[o.name].face === "flat") { o.position.x += 0.13; o.position.z += 0.05; }
             if (BOOKS[o.name] || GROUP_OF[o.name]) {
               objects[o.name] = o;
