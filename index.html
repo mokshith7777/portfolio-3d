@@ -171,7 +171,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .project p { margin: 0; color: #b9c2d6; }
 .project__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
-/* JARVIS PRO visual: Android agent system, never a chatbot mock-up */
+/* JARVIS PRO visual: Android agent system */
 .agentviz { position:relative; width:min(88%,540px); min-height:220px; padding:18px; display:grid; gap:18px; overflow:hidden; border:1px solid rgba(122,168,255,.24); border-radius:18px; background:radial-gradient(80% 120% at 50% 0%,rgba(38,91,155,.32),transparent 68%),linear-gradient(145deg,#101c35,#070c18 72%); box-shadow:0 30px 90px -35px #000,inset 0 0 40px rgba(122,168,255,.05); }
 .agentviz::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.18; background:linear-gradient(rgba(122,168,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(122,168,255,.18) 1px,transparent 1px); background-size:26px 26px; mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent); }
 .agentviz__head,.agentviz__foot,.agentviz__modules { position:relative; z-index:1; }
@@ -1135,8 +1135,8 @@ html { scroll-behavior: smooth; }
           {
             id: "jarvis-pro",
             tag: "AI Agent · Android",
-            title: "A dedicated Android AI command system — not a standalone chatbot.",
-            summary: "JARVIS PRO is an Android-first personal AI system. Its Flutter interface and Kotlin native layer run on the device, while a private Telegram bridge provides remote commands to the same live agent. Local Termux workers handle supported on-device media tasks; Telegram is a control surface, not a separate chatbot product.",
+            title: "An Android-first personal AI command system.",
+            summary: "JARVIS PRO is an Android-first personal AI system. Its Flutter interface and Kotlin native layer run on the device, while a private Telegram bridge provides remote commands to the same agent. Local Termux workers handle supported on-device media tasks; Android remains the primary runtime.",
             problem: "Early prototypes stacked multiple external connectors, inline button menus, and unused image assets into a 224 MB universal debug APK.",
             approach: [
               "Removed non-Telegram connectors, inline menu clutter, and ~9.1 MB of unused image assets",
@@ -1243,8 +1243,7 @@ html { scroll-behavior: smooth; }
             description: "A personal AI command system built as a Flutter + Kotlin Android application. The Android app is the primary agent runtime; Telegram serves as its private remote-control bridge, with local Termux-based media processing and device-side execution.",
             stack: ["Flutter", "Kotlin", "Python", "Telegram API", "Firebase"],
             repo: "",
-            repoNote: "Private Android repo",
-            live: "https://jarvis-ai-3ba39.web.app",
+            repoNote: "Android application · no public web demo",
             visual: "jarvis",
           },
           {
