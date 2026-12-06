@@ -2816,6 +2816,9 @@ html { scroll-behavior: smooth; }
             }
           });
 
+          // Restore the original Blender desk scene to the Three.js scene.
+          scene.add(modelRoot);
+
           // Small framed Prabhas photo placed on the original desk surface.
           const deskPhoto = new THREE.Group();
           deskPhoto.position.set(0.34, 0.752, 0.08);
