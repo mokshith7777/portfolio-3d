@@ -1105,8 +1105,8 @@ html { scroll-behavior: smooth; }
           {
             id: "jarvis-pro",
             tag: "AI Agent · Android",
-            title: "A personal AI command center bridged through Telegram.",
-            summary: "JARVIS PRO pairs a Flutter and Kotlin Android app with a single private Telegram command bridge and local multimodal execution.",
+            title: "A dedicated Android AI command system — not a standalone chatbot.",
+            summary: "JARVIS PRO is an Android-first personal AI system. Its Flutter interface and Kotlin native layer run on the device, while a private Telegram bridge provides remote commands to the same live agent. Local Termux workers handle supported on-device media tasks; Telegram is a control surface, not a separate chatbot product.",
             problem: "Early prototypes stacked multiple external connectors, inline button menus, and unused image assets into a 224 MB universal debug APK.",
             approach: [
               "Removed non-Telegram connectors, inline menu clutter, and ~9.1 MB of unused image assets",
@@ -1208,9 +1208,9 @@ html { scroll-behavior: smooth; }
 
         const projects = [
           {
-            title: "JARVIS PRO & AI Web",
+            title: "JARVIS PRO",
             tag: "Featured · Personal AI",
-            description: "Voice-capable personal AI assistant paired with a slim Flutter + Kotlin Android app, local Termux FFmpeg worker, and private Telegram command bridge.",
+            description: "A personal AI command system built as a Flutter + Kotlin Android application. The Android app is the primary agent runtime; Telegram serves as its private remote-control bridge, with local Termux-based media processing and device-side execution.",
             stack: ["Flutter", "Kotlin", "Python", "Telegram API", "Firebase"],
             repo: "",
             repoNote: "Private Android repo",
