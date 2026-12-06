@@ -2848,7 +2848,7 @@ html { scroll-behavior: smooth; }
                 volume.name = name;
                 volume.geometry = sourceMesh.geometry.clone();
                 volume.material = Array.isArray(sourceMesh.material)
-                  ? sourceMesh.material.map((mat) => mat.clone())
+                  ? sourceMesh.material[0].clone()
                   : sourceMesh.material.clone();
                 volume.position.copy(sourcePosition);
                 volume.position.x += step * (index + 1);
