@@ -2870,34 +2870,79 @@ html { scroll-behavior: smooth; }
             }
           }
 
-          // Small framed Prabhas photo on the LEFT side of the original desk.
-          // DESK_PLANE defines the actual desktop at y = -0.75.
-          const deskPhoto = new THREE.Group();
-          deskPhoto.position.set(-0.43, -0.75 + 0.1025, 0.08);
-          deskPhoto.rotation.y = 0.12;
-          const frameOuter = new THREE.Mesh(
-            new THREE.BoxGeometry(0.16, 0.205, 0.018),
-            new THREE.MeshStandardMaterial({ color: 0x9a7445, metalness: 0.72, roughness: 0.28 })
-          );
-          deskPhoto.add(frameOuter);
-          const frameMat = new THREE.MeshBasicMaterial({ color: 0x18243a });
-          const frameImage = new THREE.Mesh(new THREE.PlaneGeometry(0.137, 0.178), frameMat);
-          frameImage.position.z = 0.010;
-          deskPhoto.add(frameImage);
-          const deskPhotoLoader = new THREE.TextureLoader();
-          deskPhotoLoader.setCrossOrigin("anonymous");
-          deskPhotoLoader.load(
-            "https://upload.wikimedia.org/wikipedia/commons/2/22/Prabhas_by_Gage_Skidmore.jpg",
-            (texture) => {
-              texture.encoding = THREE.sRGBEncoding;
-              frameMat.map = texture;
-              frameMat.color.set(0xffffff);
-              frameMat.needsUpdate = true;
-            },
-            undefined,
-            () => { frameMat.color.set(0x26344e); }
-          );
-          scene.add(deskPhoto);
+          // Freestanding Prabhas portrait stand: place it at the bookshelf,
+          // beside the six shelf books (not on the desk). Anchor to the final
+          // shelf book so the frame follows the actual GLB shelf placement.
+          const shelfAnchor = objects.ShelfBook6 || objects.ShelfBook3;
+          if (shelfAnchor) {
+            modelRoot.updateMatrixWorld(true);
+            const shelfBounds = new THREE.Box3().setFromObject(shelfAnchor);
+            const shelfCenter = new THREE.Vector3();
+            shelfBounds.getCenter(shelfCenter);
+            const shelfQuaternion = new THREE.Quaternion();
+            shelfAnchor.getWorldQuaternion(shelfQuaternion);
+
+            const portraitStand = new THREE.Group();
+            const frameWidth = 0.205;
+            const frameHeight = 0.275;
+            const frameDepth = 0.022;
+            const shelfTop = shelfBounds.min.y;
+            portraitStand.position.set(
+              shelfBounds.max.x + frameWidth * 0.58,
+              shelfTop + frameHeight * 0.5,
+              shelfCenter.z
+            );
+            portraitStand.quaternion.copy(shelfQuaternion);
+
+            const frameOuter = new THREE.Mesh(
+              new THREE.BoxGeometry(frameWidth, frameHeight, frameDepth),
+              new THREE.MeshStandardMaterial({ color: 0x9a7445, metalness: 0.68, roughness: 0.3 })
+            );
+            frameOuter.castShadow = !lowPower;
+            frameOuter.receiveShadow = !lowPower;
+            portraitStand.add(frameOuter);
+
+            const frameMat = new THREE.MeshBasicMaterial({ color: 0x18243a });
+            const frameImage = new THREE.Mesh(
+              new THREE.PlaneGeometry(frameWidth - 0.026, frameHeight - 0.034),
+              frameMat
+            );
+            frameImage.position.z = frameDepth * 0.5 + 0.001;
+            portraitStand.add(frameImage);
+
+            // Rear support leg and a broad foot make this a visible standing frame.
+            const support = new THREE.Mesh(
+              new THREE.BoxGeometry(0.018, frameHeight * 0.58, 0.018),
+              new THREE.MeshStandardMaterial({ color: 0x76552f, metalness: 0.45, roughness: 0.42 })
+            );
+            support.position.set(0, -frameHeight * 0.08, -0.075);
+            support.rotation.x = -0.24;
+            support.castShadow = !lowPower;
+            portraitStand.add(support);
+
+            const foot = new THREE.Mesh(
+              new THREE.BoxGeometry(frameWidth * 0.9, 0.014, 0.105),
+              new THREE.MeshStandardMaterial({ color: 0x9a7445, metalness: 0.62, roughness: 0.34 })
+            );
+            foot.position.set(0, -frameHeight * 0.5 + 0.008, -0.025);
+            foot.castShadow = !lowPower;
+            portraitStand.add(foot);
+
+            const portraitLoader = new THREE.TextureLoader();
+            portraitLoader.setCrossOrigin("anonymous");
+            portraitLoader.load(
+              "https://upload.wikimedia.org/wikipedia/commons/2/22/Prabhas_by_Gage_Skidmore.jpg",
+              (texture) => {
+                texture.encoding = THREE.sRGBEncoding;
+                frameMat.map = texture;
+                frameMat.color.set(0xffffff);
+                frameMat.needsUpdate = true;
+              },
+              undefined,
+              () => { frameMat.color.set(0x26344e); }
+            );
+            scene.add(portraitStand);
+          }
 
           // Mount canvas over fallback once GLB is parsed
           host.innerHTML = "";
