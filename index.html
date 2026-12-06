@@ -1708,6 +1708,15 @@ html { scroll-behavior: smooth; }
           document.getElementById("status-text").textContent = `${copy.status} · ${profile.location} · ${t} ${profile.timezoneLabel}`;
         }
 
+        // Navigation data for the pull-cord hanging menu (no fixed bottom dock).
+        const NAV = [
+          { id: "home", label: "Home" },
+          { id: "work", label: "Selected work" },
+          { id: "projects", label: "Projects" },
+          { id: "experience", label: "Journey" },
+          { id: "contact", label: "Contact" },
+        ];
+
         /* ===================== RENDER STATIC + DYNAMIC SECTIONS ===================== */
         function renderSplitHeading(el, text) {
           el.setAttribute("aria-label", text);
