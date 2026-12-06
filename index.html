@@ -1252,7 +1252,6 @@ html { scroll-behavior: smooth; }
             description: "Walk-in dual-room 3D showcase featuring an MP4 flight intro, interactive Arc Reactor, APK bookshelf, 10 custom GLSL shaders, and GLB model slots.",
             stack: ["TypeScript", "Vite", "Three.js", "GLSL", "FastAPI"],
             repo: "https://github.com/mokshith7777/JARVIS-ROOM",
-            live: "https://jarvis-studio-mokshith.web.app/",
             visual: "studio",
           },
           {
@@ -1261,7 +1260,6 @@ html { scroll-behavior: smooth; }
             description: "3D mechanical split-flap clock, persistent background stopwatch/timer, and Pomodoro focus app built for OLED screens in a 5.03 MB signed APK.",
             stack: ["Android", "Split-Flap UI", "Background Timer", "Pomodoro"],
             repo: "https://github.com/mokshith7777",
-            live: "",
             visual: "timej",
           },
           {
@@ -1270,7 +1268,6 @@ html { scroll-behavior: smooth; }
             description: "[Add your exact Track Jarvis description and repo URL in src/data.ts before publishing.]",
             stack: ["TypeScript", "Python", "Automation"],
             repo: "https://github.com/mokshith7777",
-            live: "",
             visual: "track-jarvis",
           },
           {
@@ -1279,7 +1276,6 @@ html { scroll-behavior: smooth; }
             description: "Interactive 3D Solar System explorer with a custom GLSL plasma Sun, 8 planets, Pluto & Ceres, 9 moons, planetary comparison studio, and speed-of-light simulator.",
             stack: ["React", "TypeScript", "R3F", "GLSL", "Tailwind CSS"],
             repo: "https://github.com/mokshith7777",
-            live: "",
             visual: "aether",
           },
         ];
@@ -1860,7 +1856,7 @@ html { scroll-behavior: smooth; }
                 <p>${esc(p.description)}</p>
                 <div class="chips">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
                 <div class="project__links">
-                  ${p.live ? `<a class="btn btn--sm" href="${esc(p.live)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}
+                  
                   ${p.repo ? `<a class="btn btn--ghost btn--sm" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : p.repoNote ? `<span class="chip">${esc(p.repoNote)}</span>` : ""}
                 </div>
               </div>
@@ -2258,7 +2254,7 @@ html { scroll-behavior: smooth; }
             html: pgHTML(i + 1, cs.tag, `<h4>${esc(cs.title)}</h4><p>${esc(cs.problem)}</p><ul>${cs.approach.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><div class="pg__metrics">${cs.result.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join("")}</div>`),
           })), back];
           if (id === "projects") return [cov, ...projects.map((p, i) => ({
-            html: pgHTML(i + 1, p.tag, `<h4>${esc(p.title)}</h4><p>${esc(p.description)}</p><p class="pg__muted">${esc(p.stack.join(" · "))}</p><div class="pg__actions">${p.live ? `<a class="btn btn--sm pg__dl" href="${esc(p.live)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}${p.repo ? `<a class="btn btn--sm pg__dl" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : p.repoNote ? `<span class="pg__muted">${esc(p.repoNote)}</span>` : ""}</div>`),
+            html: pgHTML(i + 1, p.tag, `<h4>${esc(p.title)}</h4><p>${esc(p.description)}</p><p class="pg__muted">${esc(p.stack.join(" · "))}</p><div class="pg__actions">${p.repo ? `<a class="btn btn--sm pg__dl" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : p.repoNote ? `<span class="pg__muted">${esc(p.repoNote)}</span>` : ""}</div>`),
           })), {
             html: pgHTML(projects.length + 1, "More on GitHub", `<h4>${esc(copy.projects.moreTitle)}</h4><ul>${moreRepos.map((r) => `<li><b>${esc(r.name)}</b>: ${esc(r.note)}</li>`).join("")}</ul>`),
           }, back];
