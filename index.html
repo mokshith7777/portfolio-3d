@@ -2676,11 +2676,9 @@ html { scroll-behavior: smooth; }
           const skyTex = new THREE.CanvasTexture(skyC); skyTex.flipY = false; skyTex.encoding = THREE.sRGBEncoding;
 
           const BOOKS = {
-            ShelfBook1: { section: "work", label: "Selected work", face: "shelf" },
-            ShelfBook2: { section: "projects", label: "Projects", face: "shelf" },
-            ShelfBook3: { section: "journey", label: "My journey", face: "shelf" },
-            ShelfBook4: { section: "skills", label: "Skills", face: "shelf" },
-            ShelfBook5: { section: "contact", label: "Contact", face: "shelf" },
+            ShelfBook1: { section: "journey", label: "My journey", face: "shelf" },
+            ShelfBook2: { section: "skills", label: "Skills", face: "shelf" },
+            ShelfBook3: { section: "contact", label: "Contact", face: "shelf" },
             BookA: { section: "journey", label: "My journey", face: "flat" },
             BookB: { section: "skills", label: "Skills", face: "flat" },
             BookC: { section: "contact", label: "Contact", face: "flat" },
@@ -2818,63 +2816,33 @@ html { scroll-behavior: smooth; }
             }
           });
 
-          // Extend the existing shelf with two matching, clickable volumes.
-          // The source GLB contains three shelf books; these clones fill the unused shelf span.
-          const shelfSource = objects.ShelfBook3;
-          if (shelfSource && shelfSource.isMesh) {
-            [
-              ["ShelfBook4", BOOKS.ShelfBook4, 0.115],
-              ["ShelfBook5", BOOKS.ShelfBook5, 0.23],
-            ].forEach(([name, cfg, offset]) => {
-              const volume = shelfSource.clone(false);
-              volume.name = name;
-              volume.position.copy(shelfSource.position);
-              volume.position.x += offset;
-              volume.quaternion.copy(shelfSource.quaternion);
-              volume.scale.copy(shelfSource.scale);
-              volume.material = shelfSource.material.clone();
-              volume.material.emissive = volume.material.color.clone();
-              volume.material.emissiveIntensity = 0;
-              dressBook(volume, cfg.section, cfg.face);
-              volume.castShadow = !lowPower;
-              volume.receiveShadow = !lowPower;
-              shelfSource.parent.add(volume);
-              objects[name] = volume;
-              rest[name] = { p: volume.position.clone(), q: volume.quaternion.clone() };
-              interactiveMeshes.push(volume);
-            });
-          }
-
-          // A framed Prabhas portrait on the back wall, with restrained amber/cyan gallery lighting.
-          const posterGroup = new THREE.Group();
-          posterGroup.position.set(0.12, 1.48, -0.62);
-          posterGroup.rotation.y = 0;
-          const posterFrame = new THREE.Mesh(
-            new THREE.BoxGeometry(0.48, 0.64, 0.035),
-            new THREE.MeshStandardMaterial({ color: 0x171d2d, metalness: 0.72, roughness: 0.3 })
+          // Small framed Prabhas photo placed on the original desk surface.
+          const deskPhoto = new THREE.Group();
+          deskPhoto.position.set(0.34, 0.752, 0.08);
+          deskPhoto.rotation.y = -0.12;
+          const frameOuter = new THREE.Mesh(
+            new THREE.BoxGeometry(0.16, 0.205, 0.018),
+            new THREE.MeshStandardMaterial({ color: 0x9a7445, metalness: 0.72, roughness: 0.28 })
           );
-          posterGroup.add(posterFrame);
-          const posterMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
-          const posterFace = new THREE.Mesh(new THREE.PlaneGeometry(0.425, 0.585), posterMat);
-          posterFace.position.z = 0.020;
-          posterGroup.add(posterFace);
-          const posterLoader = new THREE.TextureLoader();
-          posterLoader.setCrossOrigin("anonymous");
-          posterLoader.load(
+          deskPhoto.add(frameOuter);
+          const frameMat = new THREE.MeshBasicMaterial({ color: 0x18243a });
+          const frameImage = new THREE.Mesh(new THREE.PlaneGeometry(0.137, 0.178), frameMat);
+          frameImage.position.z = 0.010;
+          deskPhoto.add(frameImage);
+          const deskPhotoLoader = new THREE.TextureLoader();
+          deskPhotoLoader.setCrossOrigin("anonymous");
+          deskPhotoLoader.load(
             "https://upload.wikimedia.org/wikipedia/commons/2/22/Prabhas_by_Gage_Skidmore.jpg",
             (texture) => {
               texture.encoding = THREE.sRGBEncoding;
-              posterMat.map = texture;
-              posterMat.color.set(0xffffff);
-              posterMat.needsUpdate = true;
+              frameMat.map = texture;
+              frameMat.color.set(0xffffff);
+              frameMat.needsUpdate = true;
             },
             undefined,
-            () => { posterMat.color.set(0x26344e); }
+            () => { frameMat.color.set(0x26344e); }
           );
-          const posterGlow = new THREE.PointLight(0xffb56d, 0.38, 1.5, 2);
-          posterGlow.position.set(0, 0.22, 0.22);
-          posterGroup.add(posterGlow);
-          scene.add(posterGroup);
+          scene.add(deskPhoto);
 
           // Mount canvas over fallback once GLB is parsed
           host.innerHTML = "";
