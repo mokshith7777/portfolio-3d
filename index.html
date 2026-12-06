@@ -25,16 +25,9 @@
     @media(max-width:620px){.topbar{height:62px}.nav{gap:12px}.nav a{font-size:9px}.nav a:nth-child(2),.nav a:nth-child(4){display:none}.availability{display:none}.hero{padding:100px 18px 55px;gap:0}.hero h1{font-size:clamp(48px,15vw,76px)}.desk-wrap{min-height:340px;margin:0 -20px;overflow:hidden}.desk-scene{width:620px;height:420px;transform:scale(.62) rotateX(3deg) rotateY(-5deg);transform-origin:center center;margin-top:-25px}.section{padding:82px 20px}.section-head{display:block}.section-note{margin-top:18px}.project-grid{grid-template-columns:1fr}.project{min-height:205px}.skill-groups{grid-template-columns:1fr}.contact-box{grid-template-columns:1fr}.contact-links{text-align:left}.footer{flex-direction:column}.scene-hint{font-size:7px}.actions .btn{padding:12px 15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   
-    #webgl-backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
-    body{background:transparent}
-    body>*:not(#webgl-backdrop){position:relative;z-index:1}
-    .scroll-progress{position:fixed;z-index:60;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--red));box-shadow:0 0 12px #4de8ff88;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){#webgl-backdrop{opacity:.25}}
   </style>
 </head>
 <body>
-  <canvas id="webgl-backdrop" aria-hidden="true"></canvas>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="noise"></div>
   <header class="topbar">
     <a class="brand" href="#home">MOKSHITH <b>/ JARVIS</b></a>
@@ -149,31 +142,6 @@
     }
   </script>
 
-  <script type="module">
-    const canvas=document.querySelector('#webgl-backdrop');
-    const progress=document.querySelector('#scrollProgress');
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
-    addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-    try{
-      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});
-      renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight,false);
-      const scene=new THREE.Scene();
-      const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.z=17;
-      const group=new THREE.Group();scene.add(group);
-      const count=1100,positions=new Float32Array(count*3),colors=new Float32Array(count*3);
-      for(let i=0;i<count;i++){const k=i*3;positions[k]=(Math.random()-.5)*34;positions[k+1]=(Math.random()-.5)*22;positions[k+2]=(Math.random()-.5)*24;const c=Math.random();colors[k]=.12+c*.12;colors[k+1]=.48+c*.42;colors[k+2]=.62+c*.38;}
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
-      const stars=new THREE.Points(geo,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.78,depthWrite:false}));group.add(stars);
-      const core=new THREE.Mesh(new THREE.IcosahedronGeometry(2.35,2),new THREE.MeshBasicMaterial({color:0x143f54,wireframe:true,transparent:true,opacity:.24}));group.add(core);
-      const rings=[];[2.9,3.45,4.05].forEach((r,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,180),new THREE.MeshBasicMaterial({color:i===1?0xff3158:0x4de8ff,transparent:true,opacity:.5}));m.rotation.set(.5+i*.45,.2+i*.6,0);group.add(m);rings.push(m)});
-      let px=0,py=0;addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*.5;py=(e.clientY/innerHeight-.5)*.35},{passive:true});
-      const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))};addEventListener('resize',resize,{passive:true});
-      const clock=new THREE.Clock();function render(){const t=clock.getElapsedTime();if(!reduced){group.rotation.y=t*.025+px;group.rotation.x=Math.sin(t*.12)*.045+py;stars.rotation.z=t*.006;rings.forEach((r,i)=>{r.rotation.z+=.0007*(i+1)});}renderer.render(scene,camera);requestAnimationFrame(render)}render();
-      document.addEventListener('visibilitychange',()=>{if(document.hidden)renderer.setAnimationLoop(null)});
-    }catch(error){canvas.style.display='none';console.warn('WebGL background unavailable:',error)}
-  </script>
 
 </body>
 </html>
