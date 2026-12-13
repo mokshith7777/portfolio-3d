@@ -1128,16 +1128,16 @@ html { scroll-behavior: smooth; }
 
                 const screenCode = {
           shipped: [
-            { key: "agent", value: "JARVIS PRO v3.3" },
+            { key: "agent", value: "JARVIS PRO v3.7.0 source" },
             { key: "web3d", value: "Three.js + R3F" },
             { key: "mobile", value: "TimeJ v5.0 APK" },
           ],
         };
 
         const metrics = [
-          { value: "v3.3.3", label: "JARVIS PRO Android release" },
+          { value: "v3.7.0", label: "current JARVIS PRO source milestone · published release v3.5.0" },
           { value: "10 GLSL", label: "custom shaders in JARVIS Studio" },
-          { value: "5.03 MB", label: "TimeJ v5.0 signed APK" },
+          { value: "9 Projects", label: "documented across AI, Android, 3D and web" },
           { value: "4 Certs", label: "Oracle AI, Forage & full-stack" },
         ];
 
@@ -1145,16 +1145,16 @@ html { scroll-behavior: smooth; }
           {
             id: "jarvis-pro", tag: "AI Agent · Native Android",
             title: "A personal command system that treats the phone as the runtime.",
-            summary: "JARVIS PRO evolved through rapid Flutter and Kotlin iterations from v2.1.3 toward the v3.6.0+ line. Flutter owns the product interface and Dart orchestration; Kotlin provides platform capabilities that a cross-platform layer should not pretend to own. The Android device remains the execution boundary, with a private Telegram bridge for remote requests and a Termux worker for supported local inference and media jobs.",
-            problem: "The difficult part was not drawing a chat screen. It was reconciling provider failover, native speech, local search, background execution, device permissions and remote control without turning the app into a fragile pile of connectors.",
+            summary: "JARVIS PRO is an Android-first personal AI command center. The current main-branch changelog records source milestone 3.7.0+370, while the README still identifies v3.5.0 as the latest published release. Flutter owns the interface and orchestration; native Kotlin provides Android services; and optional local workers extend inference and media workflows. The architecture is deliberately user-directed, permission-aware and explicit about experimental capabilities.",
+            problem: "The hard problem is coordinating identity, model providers, local memory, native Android capabilities and remote commands without implying that every integration is always available. The repository documents open hardening work around local-worker authentication, browser-fetch SSRF/DNS rebinding, broad permissions and cleartext networking; this remains experimental software, not a security-certified product.",
             approach: [
               "Consolidated model access behind a pure-Dart AiGatewayService with multi-provider routing and failover, keeping provider decisions out of individual UI screens.",
               "Used Android SpeechRecognizer for native speech input, SQLite FTS4 for local searchable context, AgentAccessibilityService for explicitly requested UI assistance and InboxNotificationListenerService for notification workflows.",
               "Kept Telegram as the owner-locked remote bridge, with command handling, model selection, voice-note routing and FFmpeg-backed media tasks separated from device-side execution.",
-              "Designed SENTRY as a user-armed, visible foreground security feature; camera capture and location alerts are governed by Android permissions and an explicit active state.",
-              "Separated Firebase authentication, Google Sign-In and Calendar synchronization from the agent runtime so account and productivity workflows do not become hidden dependencies."
+              "Implemented SENTRY as a user-armed Android foreground service with motion-sensor triggering, front-camera still capture, location context, a persistent notification and an explicit stop action; the service source documents camera and location only, with no audio APIs.",
+              "The 3.7.0 changelog adds post-splash Google and email/password authentication when Firebase is configured, first-run Boss profile setup, Firestore directory sync and structured Firebase Analytics. Calendar access remains a separate user-authorized connection; local tasks and reminders are retained when Google services are unavailable."
             ],
-            result: [{ value: "Flutter + Kotlin", label: "cross-layer Android architecture" }, { value: "Telegram", label: "single private remote bridge" }],
+            result: [{ value: "3.7.0+370", label: "current source changelog milestone" }, { value: "3.5.0", label: "latest release documented in README" }],
             stack: ["Flutter", "Dart", "Kotlin", "SpeechRecognizer", "SQLite FTS4", "Telegram", "Termux", "FFmpeg"],
             diagram: [{ label: "Owner request", kind: "in" }, { label: "Identity gate", kind: "aws" }, { label: "AI Gateway", kind: "ai" }, { label: "Local context", kind: "db" }, { label: "Approved action", kind: "out" }]
           },
@@ -1182,8 +1182,8 @@ html { scroll-behavior: smooth; }
             approach: [
               "Moved scene logic into Vite and TypeScript modules so room systems, interaction handlers and rendering concerns can evolve independently.",
               "Built the eight-second mountain-to-house flight intro, ten custom GLSL shader effects, PBR/HDRI lighting and spatial audio as coordinated scene systems.",
-              "Added an interactive Arc Reactor MK1 with STANDBY, ACTIVE and OVERDRIVE states, plus a holographic architectural table, relic display and APK bookshelf.",
-              "Used GLTFLoader and Draco-compatible asset paths, while keeping static-host API guards so the visual experience degrades deliberately when a backend is absent.",
+              "Added an interactive Arc Reactor MK1 with STANDBY, ACTIVE and OVERDRIVE states, plus a holographic architectural table, relic display and APK bookshelf. The current repository README also documents a FastAPI backend for UTR verification, live assistant chat, whiteboard and analytics, backed by SQLite with optional Firestore mirroring.",
+              "The repository is now a Vite + TypeScript modular studio with a small HTML entry shell, design-token and HUD styles, GLSL reactor/hologram/portal shaders, streamed public assets and a typed API client. Its README documents a production Firebase Hosting workflow that builds, validates dist assets and deploys the site.",
               "Gave the Neon Red JARVIS guide a narration role and made the two-room layout itself the navigation model."
             ],
             result: [{ value: "10 GLSL", label: "custom shader systems" }, { value: "2 rooms", label: "walk-in interactive wings" }],
@@ -1272,57 +1272,57 @@ html { scroll-behavior: smooth; }
                 const projects = [
           {
             title: "JARVIS PRO", tag: "Featured · Personal AI Command Center",
-            description: "An Android-first personal AI command system evolved through Flutter and native Kotlin releases. A pure-Dart AiGatewayService centralizes provider selection and failover; Kotlin owns native speech, accessibility and notification capabilities; SQLite FTS4 provides local indexing; and a Python Termux worker hosts supported local inference and media tasks. Telegram is the owner-locked remote bridge, while SENTRY remains an explicitly armed foreground feature. Firebase Auth, Google Sign-In and Calendar workflows sit alongside the agent rather than being hidden inside it.",
+            description: "JARVIS PRO is an Android-first Flutter application with native Kotlin capabilities and user-directed workflows. The current main-branch changelog is 3.7.0+370: it records configured Firebase/email authentication, first-run profile setup, owner-scoped Firestore rules, analytics, an upgraded private SQLite/FTS memory index with hybrid retrieval and import, wake-word/duplex voice controls, persisted proactive rules, and improved opt-in SENTRY camera capture plus owner-authorized Telegram screen snapshots. The README still documents v3.5.0 as the latest published release, so 3.7.0 is presented as a source milestone, not a released APK. Telegram remains owner-authorized; Google Calendar permission is separate; local tasks survive cloud unavailability. Experimental limits and open security hardening are disclosed rather than hidden.",
             stack: ["Flutter", "Dart", "Kotlin", "Python", "SQLite FTS4", "Telegram", "Termux", "Firebase"],
-            repo: "", repoNote: "Android application · no public web demo", visual: "jarvis"
+            repo: "https://github.com/mokshith7777/Jarvis-android-", repoNote: "Source milestone 3.7.0+370 · README release v3.5.0", visual: "jarvis"
           },
           {
             title: "JARVIS Studio / JARVIS ROOM", tag: "3D Web · Interactive Environment",
-            description: "A Vite, TypeScript and Three.js walk-in dual-room experience: JARVIS ROOM for the command-centre aesthetic and the quieter JARVIS MEMORIES east wing. The scene combines an eight-second mountain-to-house flight intro, ten custom GLSL shader systems, PBR/HDRI lighting, spatial audio, an Arc Reactor MK1 with STANDBY / ACTIVE / OVERDRIVE states, a holographic architecture table, relic display, narrated Neon Red JARVIS guide and interactive APK bookshelf. FastAPI supports the tools that need a backend.",
+            description: "JARVIS ROOM is the v2.0 multi-language full-stack studio: a lightweight Vite entry shell, modular TypeScript scene/services, design-token CSS, GLSL reactor/hologram/portal shaders and streamed media assets. The experience retains the dual-room concept, mountain-to-house intro, custom shader work, PBR/HDRI lighting, spatial audio, Arc Reactor MK1 states, holographic architecture table, relic display, Neon Red JARVIS narration and APK bookshelf. The current README also documents a FastAPI backend for UTR verification, live assistant chat, persistent whiteboard and analytics, with SQLite as the order log and optional Firestore mirroring. Firebase Hosting deploys the validated Vite build.",
             stack: ["TypeScript", "Vite", "Three.js", "GLSL", "PBR", "HDRI", "FastAPI"],
-            repo: "https://github.com/mokshith7777/JARVIS-ROOM", visual: "studio"
+            repo: "https://github.com/mokshith7777/JARVIS-ROOM", repoNote: "v2.0 · Firebase Hosting: jarvis-studio-mokshith.web.app", visual: "studio"
           },
           {
             title: "TimeJ", tag: "Android · Focus Suite",
-            description: "A futuristic flip-clock and Pomodoro product built around a mechanical split-flap time display, stopwatch, timer and session-progress memory. The interface uses a black OLED canvas, cyan instrument lines, crimson ambient accents and a compact interaction model. The v5.0 release was recorded as a 5.03 MB signed APK; the product direction prioritizes dependable time state over a decorative clock that forgets its session.",
+            description: "TimeJ is the focused flip-clock and Pomodoro product in the wider JARVIS ecosystem. Its identity combines a mechanical split-flap time display, stopwatch, timer and session/progress memory with a black OLED canvas, cyan instrumentation and crimson ambient light. The previously documented v5.0 package was 5.03 MB; that is a historical build measurement, not a claim about the current binary. The engineering priority remains durable session state, clean lifecycle recovery and a compact Android experience.",
             stack: ["Android", "Split-Flap UI", "Local Persistence", "Pomodoro", "APK Signing"],
-            repo: "https://github.com/mokshith7777", visual: "timej"
+            repo: "", repoNote: "Android project · latest repository/release metadata not independently verified", visual: "timej"
           },
           {
             title: "Track Jarvis", tag: "Android · Local-first Finance",
-            description: "A local-first expense tracker designed for fast entry and durable on-device history. Ionic and Capacitor provide the Android package; Dashboard, History and Settings organize the product; IndexedDB or SQLite holds local records; and a queued synchronization path can forward changes to Firebase Realtime Database when connectivity is available. The design avoids making Firestore a required dependency.",
+            description: "Track Jarvis is an Android-first, local-first expense ledger. Its planned Ionic + Capacitor shell organizes Dashboard, History and Settings; local records are stored on-device, with a queued synchronization path to Firebase Realtime Database when connectivity returns. The design intentionally avoids a Firestore dependency. The previously supplied repository URL did not resolve as a public GitHub repository during this update, so this page describes the documented architecture without presenting an unverified source link or claiming a current release.",
             stack: ["Ionic", "Capacitor", "TypeScript", "IndexedDB / SQLite", "Firebase Realtime Database"],
-            repo: "https://github.com/mokshith7777/jarvis-tracker", visual: "track-jarvis"
+            repo: "", repoNote: "Local-first project · public repository URL not currently verifiable", visual: "track-jarvis"
           },
           {
             title: "AETHER-IX", tag: "3D Web · Solar System Explorer",
-            description: "An interactive solar-system experience built with React, TypeScript, React Three Fiber and GLSL. Its visual language includes a custom plasma Sun, orbital planetary exploration, comparison tools and a speed-of-light simulator. The point is to make scale, motion and relative planetary context explorable through a responsive 3D interface rather than a static astronomy poster.",
+            description: "AETHER-IX is the 3D solar-system explorer in the portfolio: a React + TypeScript experience using React Three Fiber and GLSL to make orbital motion and planetary context explorable. Its documented concept includes a custom plasma Sun, interactive planetary exploration, comparison tools and a speed-of-light simulator. The public repository and current release metadata were not independently verified in this pass, so no fabricated version, deployment status or performance figures are attached to it.",
             stack: ["React", "TypeScript", "React Three Fiber", "GLSL", "Tailwind CSS"],
-            repo: "https://github.com/mokshith7777", visual: "aether"
+            repo: "", repoNote: "Project concept and feature scope documented · current public source not verified", visual: "aether"
           },
           {
             title: "Self-hosted JARVIS AI", tag: "AI Systems · Local Inference",
-            description: "A self-owned model stack exploring compact Llama and Qwen profiles, QLoRA adaptation, Q4_K_M GGUF export, llama.cpp or Ollama serving and a FastAPI worker. The architecture is designed to reduce third-party API dependency and keep Android clients connected over a private LAN or Tailscale route. Model selection is constrained by actual RAM, cold-start and thermal behavior rather than desktop-only assumptions.",
+            description: "The self-hosted JARVIS AI track is a local-inference architecture rather than a single released app. It combines compact Llama 3.2 1B and Qwen 2.5 1.5B/3B profiles, QLoRA experimentation on Kaggle dual-T4 GPUs, Q4_K_M GGUF export, llama.cpp or Ollama serving and a FastAPI worker. Android clients connect over trusted LAN or Tailscale. The Termux worker reports model configuration and available RAM; model selection must respect real device memory, cold-start and thermal constraints. Zero third-party API dependency is the architectural target, not a claim that every current workflow is already fully offline.",
             stack: ["QLoRA", "Kaggle", "Qwen", "Llama", "GGUF", "llama.cpp", "Ollama", "FastAPI"],
-            repo: "https://github.com/mokshith7777", visual: "jarvis"
+            repo: "", repoNote: "Self-hosted architecture and model experiments · no single public product repository verified", visual: "jarvis"
           },
           {
             title: "Villa Solis", tag: "Architecture · Interactive 3D",
-            description: "A modular Three.js walkthrough of a Mediterranean hillside residence. Procedural PBR treatments cover dry-stack honey limestone, travertine, stucco and terracotta; the site includes a curved infinity pool and furnished living, kitchen, dining and master-suite spaces. Cinema Scroll follows a Steadicam spline, while Free Walk supports WASD and dual touch joysticks.",
+            description: "Villa Solis is a modular Three.js architectural walkthrough of a Mediterranean hillside residence, with procedural dry-stack honey limestone, travertine, stucco and terracotta, a curved infinity pool and furnished Living Lounge, Chef’s Kitchen & Coastal Dining, Master Suite and en-suite spa bath. Cinema Scroll follows a Steadicam spline; Free Walk supports WASD and mobile dual-touch joysticks. The latest repository commits on 11 December 2026 prepared the static site for GitHub Pages and added automatic Pages deployment. The repository README still documents the local HTTP-server workflow; the live deployment is available separately.",
             stack: ["Three.js", "ES Modules", "PBR Materials", "Spline Camera", "Touch Controls"],
-            repo: "https://github.com/mokshith7777/Vision-3d-villa", visual: "studio"
+            repo: "https://github.com/mokshith7777/Vision-3d-villa", repoNote: "Latest deployment workflow committed 11 Dec 2026", visual: "studio"
           },
           {
             title: "Codex Bridge", tag: "Automation · Private Android Control",
-            description: "A mobile-first remote-agent pipeline connecting Telegram, a Node.js / Telegraf bridge in Termux, Codex CLI through OmniRoute, MCP adapters, Tailscale and an Android accessibility companion. It is designed around remote command intake, health visibility and approval gates rather than unrestricted device access.",
+            description: "Codex Bridge is the private remote engineering-control concept: Telegram feeds a Termux Node.js / Telegraf bridge, which routes coding tasks through Codex CLI and OmniRoute, exposes scoped tools through MCP adapters and reaches an Android companion over Tailscale. The companion repository currently documents an authenticated HTTP API on port 8766, GET /health and /ui, plus explicit-confirmation-gated POST /tap, /type, /action and /launch routes. Its README explicitly excludes screen capture, keylogging, hidden operation and automatic permission grants. Every device action requires confirmation; port 8766 should remain on a private mesh, not the public internet.",
             stack: ["Termux", "Node.js", "Telegraf", "Codex CLI", "OmniRoute", "MCP", "Tailscale"],
-            repo: "https://github.com/mokshith7777/jarvis-android-accessibility", visual: "jarvis"
+            repo: "https://github.com/mokshith7777/jarvis-android-accessibility", repoNote: "Android 10+ companion · authenticated API · explicit action confirmation", visual: "jarvis"
           },
           {
             title: "Sai Balaji Coaching Centre", tag: "Client Website · Bilingual Web",
-            description: "A real-world coaching-centre website built with React, TypeScript, Tailwind CSS and Vite. The mobile-first experience includes live English / Telugu language switching, a filterable course catalogue, methodology cards, embedded maps and a direct WhatsApp admission path. The engineering challenge is practical communication: information must remain clear on a phone and the next action must be obvious.",
+            description: "The Sai Balaji Coaching Centre site is a live client-facing, mobile-first website built with React, TypeScript, Tailwind CSS and Vite. Its documented scope includes live English/Telugu switching, a filterable course catalogue, teaching-methodology cards, embedded maps and a direct WhatsApp admission path. The goal is practical conversion and clarity: visitors should find a course, understand the institute’s approach and reach admissions without fighting the interface. The live site is the public reference; no unsupported traffic or conversion metrics are claimed.",
             stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "WhatsApp Flow"],
-            repo: "", repoNote: "Live website · sai-balaji-institute.web.app", visual: "studio"
+            repo: "https://sai-balaji-institute.web.app/", repoNote: "Live client website", visual: "studio"
           }
         ];
 
@@ -1348,9 +1348,9 @@ html { scroll-behavior: smooth; }
         ];
 
                 const moreRepos = [
-          { name: "Codex Bridge", note: "Telegram → Termux → Codex CLI / OmniRoute → MCP → Tailscale → Android companion", url: "https://github.com/mokshith7777/jarvis-android-accessibility" },
-          { name: "Sai Balaji Coaching Site", note: "Production bilingual English / Telugu coaching-centre website with course filtering and WhatsApp admission flow", url: "https://sai-balaji-institute.web.app/" },
-          { name: "Villa Solis", note: "Interactive Mediterranean hillside residence with PBR materials, Cinema Scroll and mobile Free Walk", url: "https://github.com/mokshith7777/Vision-3d-villa" },
+          { name: "Codex Bridge", note: "Authenticated Android companion API with explicit-confirmation-gated actions; private Tailscale transport", url: "https://github.com/mokshith7777/jarvis-android-accessibility" },
+          { name: "Sai Balaji Coaching Site", note: "Live bilingual client website with course filtering, embedded maps and WhatsApp admissions", url: "https://sai-balaji-institute.web.app/" },
+          { name: "Villa Solis", note: "Latest static-site preparation and automatic GitHub Pages deployment workflow committed 11 Dec 2026", url: "https://github.com/mokshith7777/Vision-3d-villa" },
           { name: "Jarvis AI Video Editor", note: "Natural-language-assisted media workflow built around FFmpeg execution", url: "https://github.com/mokshith7777" },
           { name: "JARVIS AI Portfolio v1", note: "Earlier static portfolio iteration, retained as part of the public build history", url: "https://mokshith7777.github.io/jarvis-ai-portfolio/" }
         ];
