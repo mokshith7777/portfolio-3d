@@ -1110,19 +1110,23 @@ html { scroll-behavior: smooth; }
 
         const about = {
           paragraphs: [
-            "Builder-focused developer working across AI agents, full-stack web apps, interactive Three.js rooms, and native Android software. I focus on shipping real, working systems instead of bloated wrappers or mockups.",
-            "My daily workflow spans PC and Android Termux, pairing React, TypeScript, Python, Flutter, and Kotlin with private remote bridges, local media workers, and automated cloud deploys.",
+            "I am Singana Mokshith Reddy, an independent engineer from Kadapa district, Andhra Pradesh. My work moves across AI agents, native Android, full-stack systems and interactive 3D worlds. I care about the complete path from a sharp interface to the service, device permission, data model and deployment that make it real.",
+            "My engineering desk is deliberately portable. An Android phone running Termux, PRoot Ubuntu, Node.js, Python, Git and local AI routers becomes a command centre; a PC joins when the workload needs it. I use that setup to inspect repositories, debug builds, route models, run workers and ship changes without waiting for a perfect studio.",
+            "I am bilingual in English and Telugu, and I like software with a distinct point of view: obsidian surfaces, layered glass, cyan #00E5FF signals, crimson #FF2A5F accents and motion that communicates state instead of decorating empty space.",
+            "The recurring challenge is making ambitious systems behave on ordinary hardware. That means respecting RAM, process lifecycles, Android permissions, flaky networks, WebGL constraints and the difference between a convincing demo and a feature that survives actual use."
           ],
           values: [
-            "Ship real behavior — no dead buttons, fake responses, or placeholder stubs.",
-            "Strip away UI clutter until every control earns its place.",
-            "Own it end to end: interface, native bridge, backend API, and deploys.",
-            "Keep signing keys, credentials, and device permissions strictly private.",
+            "Zero placeholders: a visible control must perform its stated action, and a response must come from a real execution path.",
+            "Own the whole stack: interaction, state, API, native bridge, data persistence, permissions, build and deployment.",
+            "Design for constraints first: mobile thermals, memory ceilings, background execution rules, network loss and fallback modes are architecture inputs.",
+            "Prefer explicit trust boundaries: owner checks, confirmation gates, visible foreground services and private credentials.",
+            "Keep interfaces cinematic but legible: every animation, glow and sound should reinforce hierarchy or system state.",
+            "Ship in verifiable increments: inspect the source, preserve working behavior, test the change and report what was actually verified."
           ],
-          award: "OCI 2025 Certified AI Foundations Associate · Oracle",
+          award: "OCI 2025 Certified AI Foundations Associate · Oracle"
         };
 
-        const screenCode = {
+                const screenCode = {
           shipped: [
             { key: "agent", value: "JARVIS PRO v3.3" },
             { key: "web3d", value: "Three.js + R3F" },
@@ -1139,154 +1143,190 @@ html { scroll-behavior: smooth; }
 
         const caseStudies = [
           {
-            id: "jarvis-pro",
-            tag: "AI Agent · Android",
-            title: "An Android-first personal AI command system.",
-            summary: "JARVIS PRO is an Android-first agent system: Flutter provides the app interface, Kotlin owns native Android capabilities, and the device remains the single agent runtime. Telegram is the private remote-control bridge; Termux handles supported local workers. Device actions remain user-authorized rather than silently executed.",
-            problem: "The early integration surface had too many connectors and controls, while remote actions needed clearer authorization and reliable device-side status.",
+            id: "jarvis-pro", tag: "AI Agent · Native Android",
+            title: "A personal command system that treats the phone as the runtime.",
+            summary: "JARVIS PRO evolved through rapid Flutter and Kotlin iterations from v2.1.3 toward the v3.6.0+ line. Flutter owns the product interface and Dart orchestration; Kotlin provides platform capabilities that a cross-platform layer should not pretend to own. The Android device remains the execution boundary, with a private Telegram bridge for remote requests and a Termux worker for supported local inference and media jobs.",
+            problem: "The difficult part was not drawing a chat screen. It was reconciling provider failover, native speech, local search, background execution, device permissions and remote control without turning the app into a fragile pile of connectors.",
             approach: [
-              "Kept Android as the only agent runtime and narrowed remote control to the private Telegram bridge",
-              "Added a Kotlin accessibility companion with authenticated health and UI inspection endpoints; mutating actions require explicit confirmation",
-              "Designed SENTRY as an explicitly armed, visible foreground feature, with productivity persistence and calendar sync as separate app workflows",
+              "Consolidated model access behind a pure-Dart AiGatewayService with multi-provider routing and failover, keeping provider decisions out of individual UI screens.",
+              "Used Android SpeechRecognizer for native speech input, SQLite FTS4 for local searchable context, AgentAccessibilityService for explicitly requested UI assistance and InboxNotificationListenerService for notification workflows.",
+              "Kept Telegram as the owner-locked remote bridge, with command handling, model selection, voice-note routing and FFmpeg-backed media tasks separated from device-side execution.",
+              "Designed SENTRY as a user-armed, visible foreground security feature; camera capture and location alerts are governed by Android permissions and an explicit active state.",
+              "Separated Firebase authentication, Google Sign-In and Calendar synchronization from the agent runtime so account and productivity workflows do not become hidden dependencies."
             ],
-            result: [
-              { value: "Android-first", label: "single agent runtime" },
-              { value: "Telegram", label: "only remote-control bridge" },
-            ],
-            stack: ["Flutter", "Kotlin", "Dart", "Telegram API", "FFmpeg"],
-            diagram: [
-              { label: "Telegram", kind: "in" },
-              { label: "Owner check", kind: "aws" },
-              { label: "AI Gateway", kind: "ai" },
-              { label: "SQLite FTS4", kind: "db" },
-              { label: "Device action", kind: "out" },
-            ],
+            result: [{ value: "Flutter + Kotlin", label: "cross-layer Android architecture" }, { value: "Telegram", label: "single private remote bridge" }],
+            stack: ["Flutter", "Dart", "Kotlin", "SpeechRecognizer", "SQLite FTS4", "Telegram", "Termux", "FFmpeg"],
+            diagram: [{ label: "Owner request", kind: "in" }, { label: "Identity gate", kind: "aws" }, { label: "AI Gateway", kind: "ai" }, { label: "Local context", kind: "db" }, { label: "Approved action", kind: "out" }]
           },
           {
-            id: "jarvis-studio",
-            tag: "3D Web · Full-Stack",
-            title: "A walk-in dual-room 3D studio on the open web.",
-            summary: "JARVIS Studio upgrades a single-file WebGL showcase into a modular Vite, TypeScript, Three.js, and FastAPI experience.",
-            problem: "A monolithic HTML file with external hotlinked textures ran into WebGL CORS blocks and made adding new rooms or shaders brittle.",
+            id: "self-hosted-ai", tag: "Local AI · Model Systems",
+            title: "A self-owned inference path designed around zero API-key dependency.",
+            summary: "The self-hosted JARVIS AI plan moves inference onto hardware the builder controls. It combines small open-weight models, QLoRA experimentation on Kaggle dual-T4 compute, GGUF export and local serving through llama.cpp or Ollama, with FastAPI as a narrow orchestration surface and LAN or Tailscale as the private transport.",
+            problem: "A cloud-only assistant makes availability, cost, latency and data handling depend on external providers. A phone has strict RAM and thermal limits; a model that loads once but destabilizes the device is not a usable offline system.",
             approach: [
-              "Migrated to Vite + TypeScript + Three.js with locally bundled media assets",
-              "Built dual interactive wings with custom GLSL shaders, PBR lighting, and spatial audio",
-              "Added GLTFLoader + DRACOLoader model slots and static-host API guards",
+              "Evaluate compact Llama 3.2 1B and Qwen 2.5 1.5B/3B profiles, aligning model size and quantization with available memory.",
+              "Use 4-bit QLoRA experiments for Romanized Telugu, English and Tenglish instruction following, with structured JSON tool-call behavior as a training target.",
+              "Export compatible checkpoints to Q4_K_M GGUF and serve them through llama.cpp or Ollama behind a FastAPI worker with explicit health and model-status reporting.",
+              "Connect Android clients over trusted LAN or Tailscale; keep local vector memory separable from inference so each layer can be replaced or debugged independently.",
+              "Treat memory reclamation, process supervision, cold-start time and offline fallback as first-class acceptance criteria."
             ],
-            result: [
-              { value: "10", label: "custom GLSL shaders" },
-              { value: "2 wings", label: "walk-in 3D rooms" },
-            ],
-            stack: ["TypeScript", "Vite", "Three.js", "GLSL", "FastAPI"],
-            diagram: [
-              { label: "MP4 intro", kind: "in" },
-              { label: "Vite bundle", kind: "aws" },
-              { label: "GLSL scene", kind: "ai" },
-              { label: "GLB loader", kind: "db" },
-              { label: "Firebase", kind: "out" },
-            ],
+            result: [{ value: "Local-first", label: "inference architecture" }, { value: "Q4_K_M", label: "target GGUF quantization profile" }],
+            stack: ["QLoRA", "Kaggle", "Tesla T4", "Qwen", "Llama", "GGUF", "llama.cpp", "Ollama", "FastAPI", "Tailscale"],
+            diagram: [{ label: "Training data", kind: "in" }, { label: "QLoRA adapter", kind: "aws" }, { label: "GGUF model", kind: "ai" }, { label: "Local worker", kind: "db" }, { label: "Android client", kind: "out" }]
           },
           {
-            id: "timej",
-            tag: "Android · Focus",
-            title: "Mechanical split-flap timekeeping built for focus.",
-            summary: "TimeJ v5.0 brings a 3D mechanical flip clock, background stopwatch and timer, and Pomodoro suite into a compact signed APK.",
-            problem: "Browser timers pause when phones sleep, while heavy productivity apps waste RAM on 4 GB Android devices.",
+            id: "jarvis-studio", tag: "3D Web · Full-Stack",
+            title: "A walk-in dual-room 3D studio with an engineered visual language.",
+            summary: "JARVIS Studio / JARVIS ROOM is a Vite, TypeScript and Three.js environment with a FastAPI companion layer. Its two wings separate the operational JARVIS ROOM from the quieter JARVIS MEMORIES space, turning a portfolio into a navigable 3D exhibit rather than a flat project list.",
+            problem: "The original monolithic WebGL showcase made new rooms, assets and shaders brittle. External texture hosting also introduced CORS and availability risks that could turn a visual feature into a blank scene.",
             approach: [
-              "Designed a crisp mechanical split-flap clock tuned for pitch-black OLED displays",
-              "Kept background stopwatch, timer, and Pomodoro state resilient across sessions",
-              "Packaged and signed a lean release targeting Android 8.0 through Android 15+",
+              "Moved scene logic into Vite and TypeScript modules so room systems, interaction handlers and rendering concerns can evolve independently.",
+              "Built the eight-second mountain-to-house flight intro, ten custom GLSL shader effects, PBR/HDRI lighting and spatial audio as coordinated scene systems.",
+              "Added an interactive Arc Reactor MK1 with STANDBY, ACTIVE and OVERDRIVE states, plus a holographic architectural table, relic display and APK bookshelf.",
+              "Used GLTFLoader and Draco-compatible asset paths, while keeping static-host API guards so the visual experience degrades deliberately when a backend is absent.",
+              "Gave the Neon Red JARVIS guide a narration role and made the two-room layout itself the navigation model."
             ],
-            result: [
-              { value: "5.03 MB", label: "APK package size" },
-              { value: "API 26+", label: "Android 8.0 to 15+" },
-            ],
-            stack: ["Android", "OLED UI", "v1+v2 Signing", "Pomodoro"],
-            diagram: [
-              { label: "Session start", kind: "in" },
-              { label: "Bg service", kind: "aws" },
-              { label: "Flip clock", kind: "ai" },
-              { label: "Local state", kind: "db" },
-              { label: "Focus alert", kind: "out" },
-            ],
+            result: [{ value: "10 GLSL", label: "custom shader systems" }, { value: "2 rooms", label: "walk-in interactive wings" }],
+            stack: ["Vite", "TypeScript", "Three.js", "GLSL", "PBR", "HDRI", "GLTF", "Draco", "FastAPI"],
+            diagram: [{ label: "Flight intro", kind: "in" }, { label: "Vite modules", kind: "aws" }, { label: "Three.js scene", kind: "ai" }, { label: "GLTF assets", kind: "db" }, { label: "Room actions", kind: "out" }]
           },
+          {
+            id: "villa-solis", tag: "Architecture · Real-time 3D",
+            title: "Villa Solis: a house you can explore, not just render.",
+            summary: "Vision 3D Villa is a modular Three.js architectural walkthrough of a Mediterranean hillside residence. The experience is designed around spatial continuity: exterior approach, landscaped garden, pool edge and furnished interior rooms all belong to one navigable environment.",
+            problem: "Architectural imagery can communicate a facade but rarely communicates scale, circulation or the relationship between rooms. A walkthrough needs consistent materials, predictable camera movement and controls that work on desktop and touch devices.",
+            approach: [
+              "Organized the residence as modular Three.js ES modules, separating architectural geometry, materials, room dressing and navigation.",
+              "Built procedural PBR material treatments for dry-stack honey limestone, travertine, stucco and terracotta, with a curved infinity pool anchoring the exterior.",
+              "Furnished the Living Lounge, Chef's Kitchen and Coastal Dining area, Master Suite and en-suite spa bath as distinct but connected spaces.",
+              "Added Cinema Scroll with a Steadicam spline for guided presentation and Free Walk with WASD plus dual touch joysticks for direct exploration.",
+              "Kept mobile interaction in the design brief instead of treating touch controls as a last-minute desktop port."
+            ],
+            result: [{ value: "Cinema Scroll", label: "guided camera path" }, { value: "Free Walk", label: "desktop and mobile navigation" }],
+            stack: ["Three.js", "JavaScript ES Modules", "PBR Materials", "Spline Camera", "Touch Joysticks", "WebGL"],
+            diagram: [{ label: "Site layout", kind: "in" }, { label: "Modular scene", kind: "aws" }, { label: "PBR materials", kind: "ai" }, { label: "Room assets", kind: "db" }, { label: "Walkthrough", kind: "out" }]
+          },
+          {
+            id: "timej", tag: "Android · Focus",
+            title: "Mechanical split-flap timekeeping built for focused sessions.",
+            summary: "TimeJ combines a mechanical split-flap clock with stopwatch, timer and Pomodoro workflows. Its visual identity is deliberately restrained: a black OLED canvas, cyan instrumentation, crimson ambient light and a persistent sense of time rather than a dashboard crowded with distractions.",
+            problem: "Browser timers can be suspended when a phone sleeps, and oversized productivity suites spend memory on features that do not help a focused session. The core challenge is reliable time state and a compact Android delivery.",
+            approach: [
+              "Designed the split-flap presentation around legible transitions and OLED-friendly contrast rather than decorative motion alone.",
+              "Separated session state and progress memory from transient UI so the app can reconstruct a useful view after a lifecycle change.",
+              "Built stopwatch, timer and Pomodoro flows as distinct modes sharing a consistent timekeeping model.",
+              "Kept APK delivery lean and treated signing, Android compatibility and release packaging as part of the product."
+            ],
+            result: [{ value: "5.03 MB", label: "recorded v5.0 APK size" }, { value: "API 26+", label: "Android 8.0+ target baseline" }],
+            stack: ["Android", "Split-Flap UI", "Local Persistence", "Pomodoro", "APK Signing"],
+            diagram: [{ label: "Session start", kind: "in" }, { label: "Time engine", kind: "aws" }, { label: "Flip clock", kind: "ai" }, { label: "Local state", kind: "db" }, { label: "Focus alert", kind: "out" }]
+          },
+          {
+            id: "codex-bridge", tag: "Automation · Android · Private Mesh",
+            title: "A remote engineering bridge that keeps approvals in the loop.",
+            summary: "Codex Bridge connects a Telegram request to a Node.js and Telegraf service running in Termux, routes supported coding work through Codex CLI and OmniRoute, and reaches companion Android capabilities over a private Tailscale mesh.",
+            problem: "Remote automation is easy to demonstrate and easy to make unsafe. The system needs a clear boundary between receiving a request, invoking an agent, asking for approval and performing a device-side action.",
+            approach: [
+              "Use Telegram as the command surface and Telegraf as the message and session adapter.",
+              "Route agent requests through Codex CLI and OmniRoute, with MCP adapters exposing only the tools required by the current workflow.",
+              "Keep the Termux worker and Android companion as separate processes with health checks, explicit command routing and observable failure states.",
+              "Use Tailscale for private network reachability instead of exposing a device-control endpoint as a public service.",
+              "Preserve approval gates for sensitive actions and distinguish inspection from mutation."
+            ],
+            result: [{ value: "Private mesh", label: "Tailscale transport" }, { value: "Approval gates", label: "controlled device actions" }],
+            stack: ["Termux", "Node.js", "Telegraf", "Codex CLI", "OmniRoute", "MCP", "Tailscale", "Android"],
+            diagram: [{ label: "Telegram", kind: "in" }, { label: "Telegraf", kind: "aws" }, { label: "Codex + MCP", kind: "ai" }, { label: "Tailscale", kind: "db" }, { label: "Android companion", kind: "out" }]
+          }
         ];
 
-        const experience = [
+                const experience = [
           {
-            role: "Independent AI & Full-Stack Developer",
-            company: "Self-Directed · GitHub",
-            period: "2025 – Present",
-            place: "Andhra Pradesh, India",
+            role: "Independent AI & Full-Stack Developer", company: "Self-Directed · GitHub",
+            period: "2025 – Present", place: "Kadapa district, Andhra Pradesh, India",
             points: [
-              "Built JARVIS PRO Android AI app with private Telegram command bridge",
-              "Shipped JARVIS Studio 3D dual-room showcase on Firebase Hosting",
-              "Released TimeJ v5.0 split-flap clock & Pomodoro APK (5.03 MB)",
-              "Launched bilingual web site for Sai Balaji Coaching Centre",
-              "Engineered Codex Bridge for Termux-to-Android remote automation",
-            ],
+              "Builds and maintains JARVIS PRO across Flutter, Dart and native Kotlin, including model routing, local search, native speech and explicit device-action boundaries.",
+              "Develops local inference experiments with Qwen and Llama GGUF profiles, llama.cpp, Ollama and a Python Termux worker under Android memory constraints.",
+              "Creates modular Three.js environments, including JARVIS Studio's dual-room experience and the Villa Solis architectural walkthrough.",
+              "Ships focused Android utilities and local-first application workflows, including TimeJ and Track Jarvis.",
+              "Builds bilingual client-facing web experiences and private automation bridges, then handles repository changes, CI and deployment."
+            ]
           },
           {
-            role: "B.Tech, Electronics & Communication",
-            company: "Kalasalingam University (KARE)",
-            period: "Completed 2nd Year",
-            place: "India",
-            points: ["Completed two years of ECE coursework; subsequently discontinued to focus on independent software building."],
+            role: "B.Tech, Electronics & Communication", company: "Kalasalingam Academy of Research and Education",
+            period: "Completed 2nd Year · Subsequently discontinued", place: "India",
+            points: [
+              "Completed two years of ECE coursework before choosing to concentrate on independent software engineering and hands-on product development.",
+              "The electronics background informs an interest in device capabilities, sensors, Android lifecycle behavior and the boundary between software and hardware."
+            ]
           },
           {
-            role: "Certifications & Learning",
-            company: "Oracle · Forage · Simplilearn",
-            period: "2025 – 2026",
-            place: "Online",
-            points: ["OCI 2025 AI Foundations Associate, Deloitte Data Analytics Simulation, n8n AI Agent Builder & Full Stack Java."],
-          },
+            role: "Certifications & Independent Learning", company: "Oracle · Forage · Simplilearn",
+            period: "2025 – 2026", place: "Online",
+            points: [
+              "OCI 2025 Certified AI Foundations Associate, Deloitte Data Analytics Job Simulation, n8n AI Agent Builder and Full Stack Java learning.",
+              "Continues learning through implementation: model serving, native Android APIs, graphics pipelines, backend services and release engineering."
+            ]
+          }
         ];
 
-        const projects = [
+                const projects = [
           {
-            title: "JARVIS PRO",
-            tag: "Featured · Personal AI",
-            description: "An Android-first agent platform built with Flutter and native Kotlin. The phone remains the single execution runtime; Telegram is the private remote-control bridge, while Termux handles supported local worker tasks. The current scope includes explicit user-approved device actions, SENTRY visual monitoring, persistent productivity workflows, and calendar integration work.",
-            stack: ["Flutter", "Kotlin", "Python", "Telegram API", "Firebase"],
-            repo: "",
-            repoNote: "Android application · no public web demo",
-            visual: "jarvis",
+            title: "JARVIS PRO", tag: "Featured · Personal AI Command Center",
+            description: "An Android-first personal AI command system evolved through Flutter and native Kotlin releases. A pure-Dart AiGatewayService centralizes provider selection and failover; Kotlin owns native speech, accessibility and notification capabilities; SQLite FTS4 provides local indexing; and a Python Termux worker hosts supported local inference and media tasks. Telegram is the owner-locked remote bridge, while SENTRY remains an explicitly armed foreground feature. Firebase Auth, Google Sign-In and Calendar workflows sit alongside the agent rather than being hidden inside it.",
+            stack: ["Flutter", "Dart", "Kotlin", "Python", "SQLite FTS4", "Telegram", "Termux", "Firebase"],
+            repo: "", repoNote: "Android application · no public web demo", visual: "jarvis"
           },
           {
-            title: "JARVIS Studio",
-            tag: "3D Web · Interactive Room",
-            description: "A modular Vite + TypeScript 3D studio with a dual-room WebGL experience, Arc Reactor and portal shader systems, GLB model loading, and a FastAPI backend for supported interactive tools. The repository documents a Firebase Hosting build-and-deploy workflow.",
-            stack: ["TypeScript", "Vite", "Three.js", "GLSL", "FastAPI"],
-            repo: "https://github.com/mokshith7777/JARVIS-ROOM",
-            visual: "studio",
+            title: "JARVIS Studio / JARVIS ROOM", tag: "3D Web · Interactive Environment",
+            description: "A Vite, TypeScript and Three.js walk-in dual-room experience: JARVIS ROOM for the command-centre aesthetic and the quieter JARVIS MEMORIES east wing. The scene combines an eight-second mountain-to-house flight intro, ten custom GLSL shader systems, PBR/HDRI lighting, spatial audio, an Arc Reactor MK1 with STANDBY / ACTIVE / OVERDRIVE states, a holographic architecture table, relic display, narrated Neon Red JARVIS guide and interactive APK bookshelf. FastAPI supports the tools that need a backend.",
+            stack: ["TypeScript", "Vite", "Three.js", "GLSL", "PBR", "HDRI", "FastAPI"],
+            repo: "https://github.com/mokshith7777/JARVIS-ROOM", visual: "studio"
           },
           {
-            title: "TimeJ v5.0",
-            tag: "Android · Focus Suite",
-            description: "3D mechanical split-flap clock, persistent background stopwatch/timer, and Pomodoro focus app built for OLED screens in a 5.03 MB signed APK.",
-            stack: ["Android", "Split-Flap UI", "Background Timer", "Pomodoro"],
-            repo: "https://github.com/mokshith7777",
-            visual: "timej",
+            title: "TimeJ", tag: "Android · Focus Suite",
+            description: "A futuristic flip-clock and Pomodoro product built around a mechanical split-flap time display, stopwatch, timer and session-progress memory. The interface uses a black OLED canvas, cyan instrument lines, crimson ambient accents and a compact interaction model. The v5.0 release was recorded as a 5.03 MB signed APK; the product direction prioritizes dependable time state over a decorative clock that forgets its session.",
+            stack: ["Android", "Split-Flap UI", "Local Persistence", "Pomodoro", "APK Signing"],
+            repo: "https://github.com/mokshith7777", visual: "timej"
           },
           {
-            title: "Track Jarvis",
-            tag: "Android · Local-first finance",
-            description: "A local-first expense tracker designed around fast entry, durable on-device history, and a queued sync path to Firebase Realtime Database. The Android package is built with Ionic and Capacitor, with Dashboard, History, and Settings surfaces.",
+            title: "Track Jarvis", tag: "Android · Local-first Finance",
+            description: "A local-first expense tracker designed for fast entry and durable on-device history. Ionic and Capacitor provide the Android package; Dashboard, History and Settings organize the product; IndexedDB or SQLite holds local records; and a queued synchronization path can forward changes to Firebase Realtime Database when connectivity is available. The design avoids making Firestore a required dependency.",
             stack: ["Ionic", "Capacitor", "TypeScript", "IndexedDB / SQLite", "Firebase Realtime Database"],
-            repo: "https://github.com/mokshith7777/jarvis-tracker",
-            visual: "track-jarvis",
+            repo: "https://github.com/mokshith7777/jarvis-tracker", visual: "track-jarvis"
           },
           {
-            title: "AETHER-IX",
-            tag: "3D Web · NASA Telemetry",
-            description: "An interactive 3D Solar System experience built with React, TypeScript, React Three Fiber, and GLSL, featuring a custom plasma Sun, planetary exploration, comparison tools, and a speed-of-light simulator.",
-            stack: ["React", "TypeScript", "R3F", "GLSL", "Tailwind CSS"],
-            repo: "https://github.com/mokshith7777",
-            visual: "aether",
+            title: "AETHER-IX", tag: "3D Web · Solar System Explorer",
+            description: "An interactive solar-system experience built with React, TypeScript, React Three Fiber and GLSL. Its visual language includes a custom plasma Sun, orbital planetary exploration, comparison tools and a speed-of-light simulator. The point is to make scale, motion and relative planetary context explorable through a responsive 3D interface rather than a static astronomy poster.",
+            stack: ["React", "TypeScript", "React Three Fiber", "GLSL", "Tailwind CSS"],
+            repo: "https://github.com/mokshith7777", visual: "aether"
           },
+          {
+            title: "Self-hosted JARVIS AI", tag: "AI Systems · Local Inference",
+            description: "A self-owned model stack exploring compact Llama and Qwen profiles, QLoRA adaptation, Q4_K_M GGUF export, llama.cpp or Ollama serving and a FastAPI worker. The architecture is designed to reduce third-party API dependency and keep Android clients connected over a private LAN or Tailscale route. Model selection is constrained by actual RAM, cold-start and thermal behavior rather than desktop-only assumptions.",
+            stack: ["QLoRA", "Kaggle", "Qwen", "Llama", "GGUF", "llama.cpp", "Ollama", "FastAPI"],
+            repo: "https://github.com/mokshith7777", visual: "jarvis"
+          },
+          {
+            title: "Villa Solis", tag: "Architecture · Interactive 3D",
+            description: "A modular Three.js walkthrough of a Mediterranean hillside residence. Procedural PBR treatments cover dry-stack honey limestone, travertine, stucco and terracotta; the site includes a curved infinity pool and furnished living, kitchen, dining and master-suite spaces. Cinema Scroll follows a Steadicam spline, while Free Walk supports WASD and dual touch joysticks.",
+            stack: ["Three.js", "ES Modules", "PBR Materials", "Spline Camera", "Touch Controls"],
+            repo: "https://github.com/mokshith7777/Vision-3d-villa", visual: "studio"
+          },
+          {
+            title: "Codex Bridge", tag: "Automation · Private Android Control",
+            description: "A mobile-first remote-agent pipeline connecting Telegram, a Node.js / Telegraf bridge in Termux, Codex CLI through OmniRoute, MCP adapters, Tailscale and an Android accessibility companion. It is designed around remote command intake, health visibility and approval gates rather than unrestricted device access.",
+            stack: ["Termux", "Node.js", "Telegraf", "Codex CLI", "OmniRoute", "MCP", "Tailscale"],
+            repo: "https://github.com/mokshith7777/jarvis-android-accessibility", visual: "jarvis"
+          },
+          {
+            title: "Sai Balaji Coaching Centre", tag: "Client Website · Bilingual Web",
+            description: "A real-world coaching-centre website built with React, TypeScript, Tailwind CSS and Vite. The mobile-first experience includes live English / Telugu language switching, a filterable course catalogue, methodology cards, embedded maps and a direct WhatsApp admission path. The engineering challenge is practical communication: information must remain clear on a phone and the next action must be obvious.",
+            stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "WhatsApp Flow"],
+            repo: "", repoNote: "Live website · sai-balaji-institute.web.app", visual: "studio"
+          }
         ];
 
-        const bookCovers = {
+                const bookCovers = {
           resume: { title: "Mokshith Reddy", sub: "AI & Full-Stack Dev", color: "#1c2a5c" },
           about: { title: "About me", sub: "Who I am and how I work", color: "#22396e" },
           work: { title: "Selected work", sub: "Systems I built", color: "#8a6420" },
@@ -1297,30 +1337,40 @@ html { scroll-behavior: smooth; }
         };
 
         const journey = [
-          { year: "2022", title: "Secondary school", place: "Hyderabad Public School, Kadapa", text: "Completed schooling in Kadapa and began exploring computers and software.", tag: "Foundation" },
-          { year: "2024", title: "Intermediate & ECE start", place: "Andhra Pradesh · KARE", text: "Completed Intermediate and entered Electronics & Communication Engineering.", tag: "Education" },
-          { year: "2025", title: "Oracle AI certification", place: "Oracle Cloud Infrastructure", text: "Earned OCI 2025 Certified AI Foundations Associate and built early LLM tools.", tag: "Certification" },
-          { year: "2026", title: "Full-time indie building", place: "Andhra Pradesh, India", text: "Completed 2nd year ECE and pivoted into hands-on AI, Android, and 3D web shipping.", tag: "Turning point" },
-          { year: "10.26", title: "JARVIS AI & TimeJ", place: "Android · Firebase", text: "Built JARVIS AI web & mobile releases alongside the TimeJ v5.0 flip-clock APK.", tag: "Mobile" },
-          { year: "11.26", title: "AETHER-IX & client web", place: "React · Three.js · Firebase", text: "Shipped AETHER-IX 3D Solar System Explorer and Sai Balaji Coaching Centre's bilingual site.", tag: "3D & Web" },
-          { year: "12.26", title: "JARVIS PRO & Studio v2", place: "Flutter · Kotlin · Termux", text: "Streamlined JARVIS PRO to a slim Telegram bridge (v3.3.3) and upgraded JARVIS Studio to Vite + TS.", tag: "Architecture" },
-          { year: "Next", title: "Your team?", place: "Remote · India (IST)", text: "Open to AI, full-stack, and product engineering roles where real shipping matters.", tag: "Open to work" },
+          { year: "2022", title: "Secondary school", place: "Hyderabad Public School, Kadapa", text: "Completed schooling in Kadapa. The starting point was not a polished engineering setup; it was curiosity about computers, software and what could be made to run.", tag: "Foundation" },
+          { year: "2024", title: "Intermediate & ECE", place: "Andhra Pradesh · KARE", text: "Completed Intermediate and entered Electronics & Communication Engineering. The coursework added a hardware-aware lens to later work with sensors, device services and mobile operating systems.", tag: "Education" },
+          { year: "2025", title: "AI foundations", place: "Oracle Cloud Infrastructure", text: "Earned the OCI 2025 Certified AI Foundations Associate credential and began turning model and agent concepts into practical experiments instead of leaving them as notes.", tag: "Certification" },
+          { year: "2026", title: "Independent engineering pivot", place: "Andhra Pradesh, India", text: "After completing the second year of ECE, discontinued the degree path and concentrated on independent software building: Android, AI orchestration, web systems and interactive graphics.", tag: "Turning point" },
+          { year: "10.26", title: "JARVIS AI & TimeJ", place: "Android · Flutter · Kotlin", text: "Pushed JARVIS through production-oriented iterations and developed TimeJ as a compact focus product. The work shifted from isolated UI experiments toward lifecycle handling, persistence, signing and real device integration.", tag: "Mobile systems" },
+          { year: "11.26", title: "AETHER-IX & client web", place: "React · Three.js · Firebase", text: "Expanded the 3D web track with AETHER-IX and delivered the bilingual Sai Balaji Coaching Centre website. Visual exploration and client-facing usability became two sides of the same craft.", tag: "3D & Web" },
+          { year: "12.26", title: "JARVIS PRO, local AI & Studio", place: "Flutter · Kotlin · Termux · Three.js", text: "Narrowed the Android agent around a private Telegram bridge, developed local Qwen / Llama worker experiments in Termux, and moved JARVIS Studio toward modular Vite and TypeScript scene architecture.", tag: "Architecture" },
+          { year: "Next", title: "Build with a serious team", place: "Remote · India (IST)", text: "Looking for AI, full-stack, Android or interactive-product work where ownership includes implementation, debugging, deployment and the unglamorous details that make a feature dependable.", tag: "Open to opportunities" }
         ];
 
-        const moreRepos = [
-          { name: "Codex Bridge", note: "Telegram-to-Termux remote Android accessibility bridge over Tailscale", url: "https://github.com/mokshith7777/jarvis-android-accessibility" },
-          { name: "Sai Balaji Coaching Site", note: "Bilingual English/Telugu site built with React, Vite & Tailwind", url: "https://sai-balaji-institute.web.app/" },
-          { name: "Jarvis AI Video Editor", note: "Natural-language assisted FFmpeg video editing workflow", url: "https://github.com/mokshith7777" },
-          { name: "JARVIS AI Portfolio (v1)", note: "Previous static web portfolio published on GitHub Pages", url: "https://mokshith7777.github.io/jarvis-ai-portfolio/" },
+                const moreRepos = [
+          { name: "Codex Bridge", note: "Telegram → Termux → Codex CLI / OmniRoute → MCP → Tailscale → Android companion", url: "https://github.com/mokshith7777/jarvis-android-accessibility" },
+          { name: "Sai Balaji Coaching Site", note: "Production bilingual English / Telugu coaching-centre website with course filtering and WhatsApp admission flow", url: "https://sai-balaji-institute.web.app/" },
+          { name: "Villa Solis", note: "Interactive Mediterranean hillside residence with PBR materials, Cinema Scroll and mobile Free Walk", url: "https://github.com/mokshith7777/Vision-3d-villa" },
+          { name: "Jarvis AI Video Editor", note: "Natural-language-assisted media workflow built around FFmpeg execution", url: "https://github.com/mokshith7777" },
+          { name: "JARVIS AI Portfolio v1", note: "Earlier static portfolio iteration, retained as part of the public build history", url: "https://mokshith7777.github.io/jarvis-ai-portfolio/" }
         ];
 
-        const skills = [
-          { group: "AI & Agents", items: ["Generative AI", "AI Agents", "LLM APIs", "Prompt Engineering", "n8n", "Tool Calling"] },
-          { group: "Web & 3D", items: ["React", "TypeScript", "JavaScript", "Three.js / R3F", "GLSL Shaders", "Tailwind CSS", "Vite"] },
-          { group: "Mobile & Native", items: ["Flutter", "Dart", "Kotlin", "Android Accessibility", "Termux / Linux", "FFmpeg"] },
-          { group: "Backend & Data", items: ["Python", "FastAPI", "Node.js", "REST APIs", "SQL / SQLite", "MongoDB"] },
-          { group: "Cloud & Shipping", items: ["Firebase Hosting", "Vercel", "Git & GitHub", "GitHub Actions", "Tailscale", "SSH"] },
+                const skills = [
+          { group: "AI & Agent Systems", items: ["LLM orchestration", "Provider failover", "Tool calling", "MCP adapters", "QLoRA workflows", "GGUF quantization", "llama.cpp", "Ollama", "OmniRoute", "Codex CLI"] },
+          { group: "Web & Real-time 3D", items: ["React", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "WebGL", "GLSL shaders", "PBR materials", "GLTF / Draco", "Spatial audio"] },
+          { group: "Mobile & Native Android", items: ["Flutter", "Dart", "Kotlin", "AccessibilityService", "NotificationListenerService", "SpeechRecognizer", "Camera2", "Foreground services", "SQLite FTS4", "Split-ABI builds"] },
+          { group: "Backend, Data & Media", items: ["Python", "FastAPI", "Node.js", "Telegraf", "REST APIs", "SQLite", "Firebase Auth", "Firestore", "Realtime Database", "Google Calendar API", "FFmpeg"] },
+          { group: "Infrastructure & Delivery", items: ["Termux", "PRoot Ubuntu", "Git", "GitHub Actions", "GitHub Pages", "Firebase Hosting", "Tailscale", "SSH", "CI/CD", "Android release signing"] }
         ];
+
+        const engineeringPrinciples = [
+          { title: "Make the boundary explicit", text: "Separate UI state, agent decisions, native permissions, backend work and remote transport. A clean boundary makes a system easier to debug and safer to operate." },
+          { title: "Treat constrained hardware as a design input", text: "Measure available RAM, model footprint, process lifecycle and thermal limits before choosing a runtime. A smaller dependable model is more useful than a larger model that cannot stay loaded." },
+          { title: "Make the fallback real", text: "A 2D Lite mode, local persistence queue, offline model profile or static-host guard should be a designed path with a defined behavior, not a decorative button." },
+          { title: "Ship the entire feature", text: "The interface is only the first layer. A feature is unfinished until its data, permissions, error states, build, release and deployment path are accounted for." }
+        ];
+
+        
 
                 const linkedinHandle = "in/mokshith-reddy-970256200";
         const githubHandle = "mokshith7777";
@@ -1745,9 +1795,9 @@ html { scroll-behavior: smooth; }
               return `<div class="pviz pviz--track" aria-hidden="true">
                 <div class="pviz__bar"><span class="dot dot--cool"></span> TRACK JARVIS <em>module</em></div>
                 <div class="pviz__rows">
-                  <div><span>STATUS</span><b>Update description in src/data.ts</b></div>
-                  <div><span>MEDIA</span><b>Drop 1280×800 PNG in public/images/</b></div>
-                  <div><span>LINK</span><b>Set repo / live URL before deploy</b></div>
+                  <div><span>ENTRY</span><b>Fast expense capture</b></div>
+                  <div><span>STORAGE</span><b>Local-first ledger · SQLite / IndexedDB</b></div>
+                  <div><span>SYNC</span><b>Queued Firebase Realtime Database sync</b></div>
                 </div>
               </div>`;
             case "aether":
@@ -2193,75 +2243,151 @@ html { scroll-behavior: smooth; }
         }
 
         function getFacesFor(id) {
-          const aboutFace = {
-            html: pgHTML(1, "About me", `
-              <div class="pg__about">
-                <div class="pg__photo"><img src="${PROFILE_IMG_URI}" alt="${esc(profile.name)}" /></div>
-                <div><h4>Hi, I'm ${esc(profile.first)}.</h4><p class="pg__muted">${esc(profile.location)} · ${esc(copy.status)}</p></div>
-              </div>
-              ${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+          const page = (n, title, body) => ({ html: pgHTML(n, title, body) });
+          const p = (text) => `<p>${esc(text)}</p>`;
+          const bullets = (items) => `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+          const coverFor = (key) => { const c = bookCovers[key] || bookCovers.about; return { cover: true, html: coverHTML("Field notes · " + profile.first, c.title, c.sub, c.color, false) }; };
+          const backFor = (key) => ({ cover: true, html: coverHTML(profile.name, "", "Built in Kadapa · shipped to the open web", (bookCovers[key] || bookCovers.about).color, true) });
+          const quote = (line) => `<p class="pg__muted" style="font-style:italic;color:#a2541a;font-weight:700">${esc(line)}</p>`;
+          const aboutPages = [
+            page(1, "The builder", `
+              <div class="pg__about"><div class="pg__photo"><img src="${PROFILE_IMG_URI}" alt="${esc(profile.name)}" /></div><div><h4>Singana Mokshith Reddy</h4><p class="pg__muted">Kadapa district, Andhra Pradesh · English / Telugu</p></div></div>
+              ${quote("System ni vaadukovadam andaru chestharu — system ne build cheyadam naa style.")}
+              ${p("I work across independent full-stack engineering, native Android and AI agent systems. I am interested in the seam between software layers: the place where an interface calls a service, a service crosses a permission boundary, a model chooses a tool and a device performs a real action.")}
+              ${p("The goal is not to look like an engineer in a screenshot. It is to understand the moving parts well enough to make the product behave when the network drops, Android reclaims memory or a browser refuses an asset.")}
             `),
-          };
-          const expFace = {
-            html: pgHTML(2, "Experience", experience.slice(0, 1).map((e) => `
-              <div><h4>${esc(e.role)}</h4><p class="pg__muted">${esc(e.company)} · ${esc(e.place)} · ${esc(e.period)}</p>
-              <ul>${e.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul></div>
-            `).join("")),
-          };
-          const impactFace = {
-            html: pgHTML(3, "Impact", `
-              <div class="pg__metrics">${metrics.map((m) => `<div><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join("")}</div>
-              <ul class="pg__cases">${caseStudies.map((c) => `<li><b>${esc(c.tag)}</b> ${esc(c.summary)}</li>`).join("")}</ul>
+            page(2, "A portable command centre", `
+              <h4>One phone. A complete workflow.</h4>
+              ${p("My working setup often starts on Android: Termux, PRoot Ubuntu, Node.js, Python, Git and local AI routers turn the phone into a compact engineering terminal. A PC joins when a build, graphics workload or longer debugging session benefits from it.")}
+              ${p("That setup has been used to inspect repositories, install runtimes, run local workers, test HTTP health endpoints, manage model files and coordinate deployments. The point is not the novelty of coding on a phone; it is removing the assumption that serious work must wait for ideal equipment.")}
+              ${quote("Aagipovadam naa dictionary lo ledu — constraint ni architecture ga marchutha.")}
             `),
-          };
-          const skillsFace = {
-            html: pgHTML(4, "Skills", skills.map((g) => `<div class="pg__skill"><h5>${esc(g.group)}</h5><p>${esc(g.items.join(" · "))}</p></div>`).join("")),
-          };
-          const eduFace = {
-            html: pgHTML(5, "Education & certs", experience.slice(1).map((e) => `
-              <div class="pg__edu"><h4>${esc(e.role)}</h4><p class="pg__muted">${esc(e.company)} · ${esc(e.period)}</p><p>${esc(e.points[0])}</p></div>
-            `).join("") + (about.award ? `<div class="pg__award">🏆 ${esc(about.award)}</div>` : "")),
-          };
-          const contactFace = {
-            html: pgHTML(6, "Contact", `
-              <h4>Let's build something.</h4>
+            page(3, "The standard", `
+              <h4>Zero placeholders.</h4>
+              ${bullets(["A button has a real handler and a visible outcome.", "A model response comes from a real provider or a clearly identified local runtime.", "A fallback mode works independently; it is not a dead-end screen.", "Credentials, owner identity and device permissions stay behind explicit boundaries.", "A release is not complete until the build and delivery path are understood."])}
+              ${p("The visual language is deliberate: obsidian surfaces, layered glass, cyan #00E5FF for system signals and crimson #FF2A5F for emphasis. Three-dimensional motion should explain depth or state. If an effect makes the interface harder to use, it has failed its job.")}
+            `)
+          ];
+          const experiencePages = experience.map((e, i) => page(i + 1, e.role, `
+            <h4>${esc(e.company)}</h4><p class="pg__muted">${esc(e.period)} · ${esc(e.place)}</p>
+            ${bullets(e.points)}
+          `));
+          const impactPages = caseStudies.map((c, i) => page(i + 1, c.tag, `
+            <h4>${esc(c.title)}</h4>${p(c.summary)}
+            <p class="pg__muted"><b>Engineering pressure:</b> ${esc(c.problem)}</p>
+          `));
+          const skillsPages = [
+            page(1, "AI & model systems", `
+              <h4>Models are runtimes, not magic.</h4>
+              ${bullets(["LLM provider routing and failover through a central gateway.", "Local Qwen and Llama model profiles, GGUF quantization and llama.cpp / Ollama serving.", "QLoRA training experiments, structured tool-call targets and FastAPI worker boundaries.", "OmniRoute, Codex CLI and MCP adapters for controlled agent workflows."])}
+              <p class="pg__muted">The engineering question is operational: can the model load, stay healthy, return a valid structure and hand work to the correct tool?</p>
+            `),
+            page(2, "WebGL & native systems", `
+              <h4>Pixels, processes and permissions.</h4>
+              ${p("On the web side, the toolkit spans React, TypeScript, Vite, Tailwind, Three.js, React Three Fiber, WebGL, GLSL, procedural PBR, GLTF / Draco asset pipelines and spatial audio. I use those pieces to build navigable environments, not just rotating hero objects.")}
+              ${p("On Android, Flutter and Dart handle product UI and orchestration while Kotlin owns native services such as AccessibilityService, NotificationListenerService, SpeechRecognizer, Camera2 and foreground execution. SQLite FTS4 and local persistence keep useful state close to the device.")}
+            `),
+            page(3, "Backend & delivery", `
+              <h4>The parts users never see.</h4>
+              ${p("Python, FastAPI, Node.js and Telegraf support workers, APIs and remote command bridges. Firebase Auth, Firestore, Realtime Database and Google Calendar API support selected product workflows. FFmpeg handles media tasks; GitHub Actions, GitHub Pages and Firebase Hosting carry builds to their destinations.")}
+              ${p("Termux, PRoot Ubuntu, Git, SSH and Tailscale make the development and private-network layer portable. The useful skill is not memorizing a tool list; it is knowing which boundary a tool should own and how to observe it when it fails.")}
+            `)
+          ];
+          const valuesPages = [
+            page(1, "Operating principles", `<h4>Build the whole path.</h4>${bullets(about.values)}`),
+            page(2, "How decisions get made", `
+              <h4>Architecture under pressure.</h4>
+              ${engineeringPrinciples.map((v) => `<div><h5>${esc(v.title)}</h5>${p(v.text)}</div>`).join("")}
+            `)
+          ];
+          const contactPages = [
+            page(1, "Open a channel", `
+              <h4>Let's build something real.</h4>
+              ${p("I am interested in AI systems, full-stack engineering, Android tools and interactive products where implementation ownership matters. A useful conversation starts with the problem, the constraints and what needs to work when the demo is over.")}
               <ul class="pg__contact">
                 <li><span>Email</span>${esc(profile.links.email)}</li>
                 <li><span>LinkedIn</span>${esc(linkedinHandle)}</li>
                 <li><span>GitHub</span>${esc(githubHandle)}</li>
-                <li><span>Based in</span>${esc(profile.location)}</li>
+                <li><span>Location</span>Kadapa district, Andhra Pradesh, India</li>
               </ul>
-              <a class="btn btn--sm pg__dl" href="${RESUME_IMG_URI}" download="Mokshith-Reddy-Resume.jpg">Save résumé ↓</a>
             `),
-          };
-
-          if (id === "resume") {
-            return [
-              { cover: true, html: `<div class="cover"><span class="cover__eyebrow">Résumé · ${copy.year}</span><img src="${sig.gold}" alt="" class="cover__sig sig-write" /><h3>${esc(profile.name)}</h3><p>${esc(profile.role)}</p><span class="cover__foot">${esc(profile.stack.join(" · "))}</span><span class="cover__hint">Click or swipe to open →</span></div>` },
-              aboutFace, expFace, impactFace, skillsFace, eduFace, contactFace,
-              { cover: true, html: coverHTML(profile.name, "", "", "#1c2a5c", true) },
-            ];
+            page(2, "What I want to build next", `
+              <h4>From prototype to dependable product.</h4>
+              ${p("The next chapter is about systems that combine local intelligence, thoughtful native integrations and spatial interfaces without losing reliability. I value teams that let engineers investigate the actual failure, make the architecture clearer and own the final behavior.")}
+              ${quote("Okkasari commit ayithe, naa maata nene vinanu.")}
+              <p class="pg__muted">GitHub: mokshith7777 · Portfolio: ${esc(site.url)}</p>
+            `)
+          ];
+          const resumePages = [
+            page(1, "Profile", `
+              <h4>${esc(profile.name)}</h4><p class="pg__muted">Independent AI · Full-Stack · Native Android · Interactive 3D</p>
+              ${p("Builder from Kadapa district, Andhra Pradesh, working across AI agents, native Android, full-stack applications and real-time 3D web experiences. Focused on end-to-end implementation: interface, architecture, device integration, persistence, automation and deployment.")}
+              ${quote("System ni vaadukovadam andaru chestharu — system ne build cheyadam naa style.")}
+            `),
+            ...experiencePages, ...impactPages, ...skillsPages,
+            page(1, "Education & credentials", `
+              <h4>Learning through foundations and implementation.</h4>
+              <div class="pg__edu"><b>Electronics & Communication Engineering</b><p class="pg__muted">Kalasalingam Academy of Research and Education · Completed 2nd Year; subsequently discontinued.</p></div>
+              <div class="pg__edu"><b>Intermediate</b><p class="pg__muted">Completed 2024.</p></div>
+              <div class="pg__edu"><b>Hyderabad Public School, Kadapa</b><p class="pg__muted">Schooling completed 2022.</p></div>
+              <div class="pg__award">Oracle OCI 2025 Certified AI Foundations Associate</div>
+            `),
+            ...contactPages
+          ];
+          if (id === "resume") return [
+            { cover: true, html: `<div class="cover"><span class="cover__eyebrow">Résumé · ${copy.year}</span><img src="${sig.gold}" alt="" class="cover__sig sig-write" /><h3>${esc(profile.name)}</h3><p>${esc(profile.role)}</p><span class="cover__foot">${esc(profile.stack.join(" · "))}</span><span class="cover__hint">Click or swipe to open →</span></div>` },
+            ...resumePages,
+            { cover: true, html: coverHTML(profile.name, "", "Engineering in progress · shipped in public", "#1c2a5c", true) }
+          ];
+          if (id === "about") return [coverFor(id), ...aboutPages, ...valuesPages, backFor(id)];
+          if (id === "work") {
+            const workPages = [];
+            caseStudies.forEach((c, i) => {
+              workPages.push(page(i * 2 + 1, c.tag, `<h4>${esc(c.title)}</h4>${p(c.summary)}<p class="pg__muted"><b>Problem:</b> ${esc(c.problem)}</p>`));
+              workPages.push(page(i * 2 + 2, "Implementation · " + c.tag, `
+                <h4>Decisions that made it work.</h4>${bullets(c.approach)}
+                <div class="pg__metrics">${c.result.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join("")}</div>
+                <p class="pg__muted">${esc(c.stack.join(" · "))}</p>
+              `));
+            });
+            return [coverFor(id), ...workPages, backFor(id)];
           }
-          const c = bookCovers[id] || bookCovers.about;
-          const cov = { cover: true, html: coverHTML("Chapter", c.title, c.sub, c.color, false) };
-          const back = { cover: true, html: coverHTML(profile.name, "", "", c.color, true) };
-          if (id === "about") return [cov, aboutFace, { html: pgHTML(2, "How I work", `<h4>Things I care about</h4><ul>${about.values.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>`) }, back];
-          if (id === "work") return [cov, ...caseStudies.map((cs, i) => ({
-            html: pgHTML(i + 1, cs.tag, `<h4>${esc(cs.title)}</h4><p>${esc(cs.problem)}</p><ul>${cs.approach.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><div class="pg__metrics">${cs.result.map((r) => `<div><strong>${esc(r.value)}</strong><span>${esc(r.label)}</span></div>`).join("")}</div>`),
-          })), back];
-          if (id === "projects") return [cov, ...projects.map((p, i) => ({
-            html: pgHTML(i + 1, p.tag, `<h4>${esc(p.title)}</h4><p>${esc(p.description)}</p><p class="pg__muted">${esc(p.stack.join(" · "))}</p><div class="pg__actions">${p.repo ? `<a class="btn btn--sm pg__dl" href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>` : p.repoNote ? `<span class="pg__muted">${esc(p.repoNote)}</span>` : ""}</div>`),
-          })), {
-            html: pgHTML(projects.length + 1, "More on GitHub", `<h4>${esc(copy.projects.moreTitle)}</h4><ul>${moreRepos.map((r) => `<li><b>${esc(r.name)}</b>: ${esc(r.note)}</li>`).join("")}</ul>`),
-          }, back];
-          if (id === "journey") return [cov, ...[journey.slice(0, 4), journey.slice(4)].map((part, i) => ({
-            html: pgHTML(i + 1, `${part[0].year} – ${part[part.length - 1].year}`, `<ul class="pg__journey">${part.map((j) => `<li><span>${esc(j.year)}</span><div><b>${esc(j.title)}</b><em>${esc(j.place)}</em><p>${esc(j.text)}</p></div></li>`).join("")}</ul>`),
-          })), back];
-          if (id === "skills") return [cov, skillsFace, impactFace, back];
-          return [cov, contactFace, back];
+          if (id === "projects") {
+            const projectPages = [];
+            projects.forEach((project, i) => {
+              projectPages.push(page(i * 2 + 1, project.tag, `<h4>${esc(project.title)}</h4>${p(project.description)}<p class="pg__muted">${esc(project.stack.join(" · "))}</p>`));
+              projectPages.push(page(i * 2 + 2, "Build notes · " + project.title, `
+                <h4>Why this system exists.</h4>
+                ${p(project.title === "JARVIS PRO" ? "It brings model access, native Android capabilities and controlled remote operation into one owner-centred command system. Its value is the integration work between layers, not the chat window alone." :
+                    project.title === "JARVIS Studio / JARVIS ROOM" ? "It turns a browser into a navigable environment. Scene structure, asset loading, lighting, shader state and interaction all need to cooperate while keeping the experience responsive." :
+                    project.title === "TimeJ" ? "It treats focus as a durable session, not a countdown animation. The product must preserve meaningful time state and make the current mode obvious." :
+                    project.title === "Track Jarvis" ? "It starts with local ownership of financial records. Synchronization is a transport concern; it should not make the ledger disappear when connectivity does." :
+                    project.title === "AETHER-IX" ? "It makes orbital relationships and motion explorable through a real-time scene, where camera control and information hierarchy matter as much as the geometry." :
+                    project.title === "Villa Solis" ? "It communicates circulation, material character and room relationships through movement, with desktop and mobile controls sharing the same spatial model." :
+                    project.title === "Codex Bridge" ? "It creates a traceable path from remote intent to approved execution, with private networking and distinct process boundaries." :
+                    project.title === "Sai Balaji Coaching Centre" ? "It makes course information and admission contact usable in two languages on a phone, where clear navigation matters more than visual noise." :
+                    "It explores a local-first inference path with measurable memory and runtime constraints.") }
+                ${project.repo ? `<p class="pg__muted">Repository: ${esc(project.repo)}</p>` : project.repoNote ? `<p class="pg__muted">${esc(project.repoNote)}</p>` : ""}
+              `));
+            });
+            projectPages.push(page(projects.length * 2 + 1, "More on GitHub", `<h4>Other work in the ecosystem.</h4><ul>${moreRepos.map((r) => `<li><b>${esc(r.name)}</b>: ${esc(r.note)}</li>`).join("")}</ul>`));
+            return [coverFor(id), ...projectPages, backFor(id)];
+          }
+          if (id === "journey") {
+            const journeyPages = [];
+            for (let i = 0; i < journey.length; i += 2) {
+              const part = journey.slice(i, i + 2);
+              journeyPages.push(page(i / 2 + 1, `${part[0].year} — ${part[part.length - 1].year}`, `
+                <ul class="pg__journey">${part.map((j) => `<li><span>${esc(j.year)}</span><div><b>${esc(j.title)}</b><em>${esc(j.place)}</em><p>${esc(j.text)}</p></div></li>`).join("")}</ul>
+              `));
+            }
+            return [coverFor(id), ...journeyPages, backFor(id)];
+          }
+          if (id === "skills") return [coverFor(id), ...skillsPages, ...valuesPages, backFor(id)];
+          return [coverFor("contact"), ...contactPages, backFor("contact")];
         }
 
-        function updateBookDOM(turnIdx, turnDir) {
+                function updateBookDOM(turnIdx, turnDir) {
           const total = bookSheets.length;
           const closed = bookCur === 0;
           const finished = !bookSingle && bookCur === total;
