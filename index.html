@@ -376,7 +376,7 @@ html.no-scroll, html.no-scroll body { overflow: hidden; }
 .face--back .pg { background: linear-gradient(270deg, rgba(0,0,0,.12), transparent 7%), #f4efe4; }
 .pg--blank { background: repeating-linear-gradient(#f4efe4 0 26px, #e8e1d2 26px 27px) !important; }
 .pg__head { display: flex; justify-content: space-between; font: 500 .78em var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #a2541a; border-bottom: 1.5px solid #2b261e; padding-bottom: 8px; }
-.pg__body { display: grid; gap: .8em; align-content: start; overflow: hidden; }
+.pg__body { display: grid; gap: .8em; align-content: start; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(162,84,26,.45) transparent; padding-right: 3px; } .pg__body::-webkit-scrollbar { width: 4px; } .pg__body::-webkit-scrollbar-thumb { background: rgba(162,84,26,.35); border-radius: 8px; }
 .pg h4 { margin: 0; font: 700 1.5em/1.1 var(--font-display); letter-spacing: -.01em; }
 .pg h5 { margin: 0 0 2px; font: 500 .78em var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #a2541a; }
 .pg p { margin: 0; }
