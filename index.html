@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Mokshith Reddy · AI &amp; Full-Stack Developer</title>
-    <meta name="description" content="Interactive 3D night-desk portfolio of Mokshith Reddy — AI agent systems, Three.js web apps, and native Android tools." />
+    <title>Singana Mokshith Reddy · AI Systems, Android &amp; 3D Web Engineer</title>
+    <meta name="description" content="Singana Mokshith Reddy — independent AI systems, native Android, full-stack engineering and interactive Three.js worlds. Explore projects, architecture and build notes." />
     <meta name="theme-color" content="#04060d" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1092,8 +1092,8 @@ html { scroll-behavior: smooth; }
           status: "Open to opportunities",
           headline: "I build AI systems, 3D web apps and Android tools.",
           work: {
-            heading: "Three systems I built end to end.",
-            intro: "Architecture decisions across Android AI agents, walk-in Three.js environments, and focused native utilities.",
+            heading: "Six systems I built end to end.",
+            intro: "Current architecture notes across JARVIS PRO 3.7.0 source, local AI, Android automation, walk-in Three.js environments and client-facing web products.",
           },
           projects: {
             heading: "Things I build after hours.",
@@ -1343,7 +1343,7 @@ html { scroll-behavior: smooth; }
           { year: "2026", title: "Independent engineering pivot", place: "Andhra Pradesh, India", text: "After completing the second year of ECE, discontinued the degree path and concentrated on independent software building: Android, AI orchestration, web systems and interactive graphics.", tag: "Turning point" },
           { year: "10.26", title: "JARVIS AI & TimeJ", place: "Android · Flutter · Kotlin", text: "Pushed JARVIS through production-oriented iterations and developed TimeJ as a compact focus product. The work shifted from isolated UI experiments toward lifecycle handling, persistence, signing and real device integration.", tag: "Mobile systems" },
           { year: "11.26", title: "AETHER-IX & client web", place: "React · Three.js · Firebase", text: "Expanded the 3D web track with AETHER-IX and delivered the bilingual Sai Balaji Coaching Centre website. Visual exploration and client-facing usability became two sides of the same craft.", tag: "3D & Web" },
-          { year: "12.26", title: "JARVIS PRO, local AI & Studio", place: "Flutter · Kotlin · Termux · Three.js", text: "Narrowed the Android agent around a private Telegram bridge, developed local Qwen / Llama worker experiments in Termux, and moved JARVIS Studio toward modular Vite and TypeScript scene architecture.", tag: "Architecture" },
+          { year: "12.26", title: "JARVIS PRO 3.7.0 source milestone", place: "Flutter · Kotlin · Firebase · SQLite FTS4 · Telegram", text: "The current Android main-branch changelog records 3.7.0+370: owner-scoped account/profile flows, Firebase Analytics, hybrid local-memory retrieval and import, duplex voice controls, persisted proactive rules, and refined opt-in SENTRY capture. The README still documents v3.5.0 as the latest published release.", tag: "Current source" },
           { year: "Next", title: "Build with a serious team", place: "Remote · India (IST)", text: "Looking for AI, full-stack, Android or interactive-product work where ownership includes implementation, debugging, deployment and the unglamorous details that make a feature dependable.", tag: "Open to opportunities" }
         ];
 
@@ -2277,9 +2277,9 @@ html { scroll-behavior: smooth; }
             <p class="pg__muted"><b>Engineering pressure:</b> ${esc(c.problem)}</p>
           `));
           const skillsPages = [
-            page(1, "AI & model systems", `
+            page(1, "AI, agent & memory systems", `
               <h4>Models are runtimes, not magic.</h4>
-              ${bullets(["LLM provider routing and failover through a central gateway.", "Local Qwen and Llama model profiles, GGUF quantization and llama.cpp / Ollama serving.", "QLoRA training experiments, structured tool-call targets and FastAPI worker boundaries.", "OmniRoute, Codex CLI and MCP adapters for controlled agent workflows."])}
+              ${bullets(["LLM provider routing and failover through a central gateway.", "Local Qwen and Llama model profiles, GGUF quantization and llama.cpp / Ollama serving.", "JARVIS PRO 3.7.0 source: SQLite/FTS memory schema v2, overlapping chunks, hybrid retrieval, memory search and text/Markdown import.", "Wake-word and duplex voice controls, sentence-chunked speech, persisted proactive rules, cooldowns and quiet hours.", "QLoRA training experiments, structured tool-call targets and FastAPI worker boundaries.", "OmniRoute, Codex CLI and MCP adapters for controlled agent workflows."])}
               <p class="pg__muted">The engineering question is operational: can the model load, stay healthy, return a valid structure and hand work to the correct tool?</p>
             `),
             page(2, "WebGL & native systems", `
@@ -2315,7 +2315,7 @@ html { scroll-behavior: smooth; }
               <h4>From prototype to dependable product.</h4>
               ${p("The next chapter is about systems that combine local intelligence, thoughtful native integrations and spatial interfaces without losing reliability. I value teams that let engineers investigate the actual failure, make the architecture clearer and own the final behavior.")}
               ${quote("Okkasari commit ayithe, naa maata nene vinanu.")}
-              <p class="pg__muted">GitHub: mokshith7777 · Portfolio: ${esc(site.url)}</p>
+              <p class="pg__muted">GitHub: mokshith7777 · Portfolio: ${esc(site.url)} · JARVIS PRO source: 3.7.0+370 (published README release: 3.5.0)</p>
             `)
           ];
           const resumePages = [
@@ -2358,14 +2358,14 @@ html { scroll-behavior: smooth; }
               projectPages.push(page(i * 2 + 1, project.tag, `<h4>${esc(project.title)}</h4>${p(project.description)}<p class="pg__muted">${esc(project.stack.join(" · "))}</p>`));
               projectPages.push(page(i * 2 + 2, "Build notes · " + project.title, `
                 <h4>Why this system exists.</h4>
-                ${p(project.title === "JARVIS PRO" ? "It brings model access, native Android capabilities and controlled remote operation into one owner-centred command system. Its value is the integration work between layers, not the chat window alone." :
-                    project.title === "JARVIS Studio / JARVIS ROOM" ? "It turns a browser into a navigable environment. Scene structure, asset loading, lighting, shader state and interaction all need to cooperate while keeping the experience responsive." :
-                    project.title === "TimeJ" ? "It treats focus as a durable session, not a countdown animation. The product must preserve meaningful time state and make the current mode obvious." :
-                    project.title === "Track Jarvis" ? "It starts with local ownership of financial records. Synchronization is a transport concern; it should not make the ledger disappear when connectivity does." :
+                ${p(project.title === "JARVIS PRO" ? "The current source milestone is 3.7.0+370, with profile/auth and analytics flows, hybrid local-memory retrieval, duplex voice, proactive rules and improved opt-in SENTRY reporting. The repository README still identifies v3.5.0 as the latest published release; source milestone and release status are intentionally kept separate." :
+                    project.title === "JARVIS Studio / JARVIS ROOM" ? "The v2.0 repository separates Vite entry, TypeScript services/modules, tokenized CSS and GLSL shader programs. The backend adds UTR verification, assistant chat, whiteboard and analytics using SQLite with optional Firestore mirroring; Firebase Hosting validates and deploys the built assets." :
+                    project.title === "TimeJ" ? "TimeJ is documented as a compact flip-clock, stopwatch, timer and Pomodoro product with session/progress memory. The 5.03 MB v5.0 APK figure is historical and should not be mistaken for a current release measurement; current release metadata was not verified." :
+                    project.title === "Track Jarvis" ? "Track Jarvis is described as an Ionic/Capacitor local-first ledger with Dashboard, History and Settings, on-device persistence and queued Firebase Realtime Database synchronization. Its supplied public repository URL currently returns 404, so the architecture is documented without a clickable source claim." :
                     project.title === "AETHER-IX" ? "It makes orbital relationships and motion explorable through a real-time scene, where camera control and information hierarchy matter as much as the geometry." :
                     project.title === "Villa Solis" ? "It communicates circulation, material character and room relationships through movement, with desktop and mobile controls sharing the same spatial model." :
-                    project.title === "Codex Bridge" ? "It creates a traceable path from remote intent to approved execution, with private networking and distinct process boundaries." :
-                    project.title === "Sai Balaji Coaching Centre" ? "It makes course information and admission contact usable in two languages on a phone, where clear navigation matters more than visual noise." :
+                    project.title === "Codex Bridge" ? "The Android companion repository documents an authenticated API on port 8766 with health and UI inspection endpoints plus confirmation-gated tap, type, action and launch routes. It explicitly excludes screen capture, keylogging, hidden operation and automatic permission grants; use private Tailscale transport." :
+                    project.title === "Sai Balaji Coaching Centre" ? "The live bilingual client website combines course discovery, methodology content, embedded location information and WhatsApp admissions. The site is verifiable at sai-balaji-institute.web.app; traffic and conversion metrics are not published here." :
                     "It explores a local-first inference path with measurable memory and runtime constraints.") }
                 ${project.repo ? `<p class="pg__muted">Repository: ${esc(project.repo)}</p>` : project.repoNote ? `<p class="pg__muted">${esc(project.repoNote)}</p>` : ""}
               `));
