@@ -2038,6 +2038,27 @@ html { scroll-behavior: smooth; }
               list.forEach((el) => observer.observe(el));
             };
 
+            const observeToggle = (elements, toggle, options = {}) => {
+              const list = [...new Set(elements)].filter(Boolean);
+              if (!list.length) return;
+              if (reduced || !("IntersectionObserver" in window)) {
+                list.forEach((el) => toggle(el, true));
+                return;
+              }
+              const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+                toggle(entry.target, entry.isIntersecting);
+              }), { threshold:0.15, ...options });
+              list.forEach((el) => observer.observe(el));
+            };
+
+            const setReverseWordTiming = (heading, reverse) => {
+              const words = [...heading.querySelectorAll(".split__w")];
+              words.forEach((word, i) => {
+                const order = reverse ? words.length - 1 - i : i;
+                word.style.setProperty("--cine-delay", Math.min(order * 145, 1160) + "ms");
+              });
+            };
+
             if (metrics) {
               [...metrics.querySelectorAll(".metric strong")].forEach((el, i) => el.style.setProperty("--cine-index", i));
               observeOnce([metrics], () => metrics.classList.add("is-cine-visible"), { threshold:0.25 });
@@ -2046,13 +2067,12 @@ html { scroll-behavior: smooth; }
             const sectionHeadings = [...document.querySelectorAll(".section__head h2")];
             sectionHeadings.forEach((heading) => {
               heading.classList.add("cine-heading");
-              [...heading.querySelectorAll(".split__w")].forEach((word, i) => {
-                word.style.setProperty("--cine-delay", Math.min(i * 145, 1160) + "ms");
-              });
+              setReverseWordTiming(heading, false);
             });
-            observeOnce(sectionHeadings, (heading) => heading.classList.add("is-cine-visible"), {
-              threshold:0.42, rootMargin:"0px 0px -9% 0px"
-            });
+            observeToggle(sectionHeadings, (heading, visible) => {
+              setReverseWordTiming(heading, !visible);
+              heading.classList.toggle("is-cine-visible", visible);
+            }, { threshold:0.42, rootMargin:"0px 0px -9% 0px" });
 
             const escapeText = (value) => value.replace(/[&<>"]/g, (char) => ({
               "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"
@@ -2109,17 +2129,22 @@ html { scroll-behavior: smooth; }
             workEyebrows.forEach(prepareCipher);
             workText.forEach(splitWords);
 
-            observeOnce(
-              workTitles.flatMap((el) => [...el.querySelectorAll(".cine-curtain")]),
-              (el) => el.classList.add("is-cine-visible"),
-              { threshold:0.15 }
-            );
+            const workTitleWords = workTitles.flatMap((el) => [...el.querySelectorAll(".cine-curtain")]);
+            observeToggle(workTitleWords, (el, visible) => {
+              const words = [...el.parentElement.parentElement.querySelectorAll(".cine-curtain")];
+              const index = words.indexOf(el);
+              const order = visible ? index : words.length - 1 - index;
+              el.style.setProperty("--cine-delay", Math.min(order * 115, 920) + "ms");
+              el.classList.toggle("is-cine-visible", visible);
+            }, { threshold:0.15 });
 
             const workCards = [...document.querySelectorAll("#work .case")];
-            observeOnce(workCards, (card) => {
-              card.classList.add("is-cine-visible");
-              card.querySelectorAll(".pipe__step,.chips .chip").forEach((el, i) => {
-                el.style.setProperty("--cine-delay", (i * 75) + "ms");
+            observeToggle(workCards, (card, visible) => {
+              card.classList.toggle("is-cine-visible", visible);
+              const parts = [...card.querySelectorAll(".pipe__step,.chips .chip")];
+              parts.forEach((el, i) => {
+                const order = visible ? i : parts.length - 1 - i;
+                el.style.setProperty("--cine-delay", (order * 75) + "ms");
               });
             }, { threshold:0.18 });
 
@@ -2155,21 +2180,30 @@ html { scroll-behavior: smooth; }
               if (bodyText) bodyText.classList.add("cine-focus");
             });
 
-            const animateProjectCard = (card) => {
-              card.classList.add("is-cine-visible");
+            const animateProjectCard = (card, visible) => {
+              card.classList.toggle("is-cine-visible", visible);
               const title = card.querySelector("h3");
+              const titleWords = title ? [...title.querySelectorAll(".cine-curtain")] : [];
+              titleWords.forEach((el, i) => {
+                const order = visible ? i : titleWords.length - 1 - i;
+                el.style.setProperty("--cine-delay", Math.min(order * 115, 920) + "ms");
+                el.classList.toggle("is-cine-visible", visible);
+              });
               const bodyText = card.querySelector(".project__body > p");
-              if (title) title.querySelectorAll(".cine-curtain").forEach((el) => el.classList.add("is-cine-visible"));
-              if (bodyText) bodyText.classList.add("is-cine-visible");
+              if (bodyText) bodyText.classList.toggle("is-cine-visible", visible);
               const repoList = card.querySelector(".repo-list");
               if (repoList) {
-                repoList.classList.add("is-cine-visible");
-                [...repoList.children].forEach((li, i) => li.style.setProperty("--cine-delay", (180 + i * 115) + "ms"));
+                repoList.classList.toggle("is-cine-visible", visible);
+                const rows = [...repoList.children];
+                rows.forEach((li, i) => {
+                  const order = visible ? i : rows.length - 1 - i;
+                  li.style.setProperty("--cine-delay", (180 + order * 115) + "ms");
+                });
               }
             };
 
             const scroller = document.getElementById("projects-scroller");
-            observeOnce(projectCards, animateProjectCard, {
+            observeToggle(projectCards, animateProjectCard, {
               root:scroller || null, threshold:0.32, rootMargin:"0px -4% 0px -4%"
             });
           })();
